@@ -1,0 +1,4 @@
+fuel,label,unit,kg_co2_per_unit
+gas,Natural gas,m3,1.779
+petrol,Petrol (E10 blend),litre,2.176
+diesel,Diesel (B7 blend),litre,2.468

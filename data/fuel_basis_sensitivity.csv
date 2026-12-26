@@ -1,0 +1,17 @@
+fuel,fuel_basis,kg_co2_per_litre,scenario,scenario_label,year,co2_price_eur_per_tonne,cents_per_litre_excl_vat,cents_per_litre_incl_vat
+petrol,blend,2.176,low,Low (PBL),2030,57,12.4,15.0
+petrol,blend,2.176,middle,Middle (PBL),2030,86,18.7,22.6
+petrol,blend,2.176,high,High (PBL),2030,135,29.4,35.5
+petrol,blend,2.176,market,"Futures market, 18 Dec 2026",2030,44,9.6,11.6
+petrol,fossil,2.414,low,Low (PBL),2030,57,13.8,16.6
+petrol,fossil,2.414,middle,Middle (PBL),2030,86,20.8,25.1
+petrol,fossil,2.414,high,High (PBL),2030,135,32.6,39.4
+petrol,fossil,2.414,market,"Futures market, 18 Dec 2026",2030,44,10.6,12.9
+diesel,blend,2.468,low,Low (PBL),2030,57,14.1,17.0
+diesel,blend,2.468,middle,Middle (PBL),2030,86,21.2,25.7
+diesel,blend,2.468,high,High (PBL),2030,135,33.3,40.3
+diesel,blend,2.468,market,"Futures market, 18 Dec 2026",2030,44,10.9,13.1
+diesel,fossil,2.652,low,Low (PBL),2030,57,15.1,18.3
+diesel,fossil,2.652,middle,Middle (PBL),2030,86,22.8,27.6
+diesel,fossil,2.652,high,High (PBL),2030,135,35.8,43.3
+diesel,fossil,2.652,market,"Futures market, 18 Dec 2026",2030,44,11.7,14.1

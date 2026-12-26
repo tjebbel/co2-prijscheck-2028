@@ -1,0 +1,6 @@
+household,label_en,label_nl,gas_m3_per_year,energy_bill_eur_per_year,source
+apartment,New small apartment,Nieuw klein appartement,556,1400,"PBL 2026, table 4.2"
+terraced,Old small terraced house,Oud klein rijtjeshuis,1011,2150,"PBL 2026, table 4.2"
+detached,Old large detached house,Oude grote vrijstaande woning,1870,3480,"PBL 2026, table 4.2"
+average,Average home heated with gas,Gemiddelde woning met gas,928,1993,"CBS, energy bill January 2026"
+boiler,Household with a gas boiler (TNO),Huishouden met cv-ketel (TNO),1135,2390,"TNO, energy bill forecast 2026-2031"

@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the data files
+        run: python model/co2_model.py
+      - name: Run the tests
+        run: python tests/test_model.py
+      - name: Make the English page
+        run: python tools/make_english.py
+      - name: Data files and English page in the repository are up to date
+        run: git diff --exit-code -- data en tools/make_english.lock

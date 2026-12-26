@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="nl" data-build="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO2-prijscheck 2028</title>
+<meta name="description" content="Rekenhulp: wat kost de Europese CO2-prijs op aardgas, benzine en diesel (ETS2) jouw huishouden vanaf 2028? Vier prijspaden, 2028 tot en met 2035.">
+<style>@font-face{font-family:Figtree;src:url('assets/figtree.woff2') format('woff2');font-weight:300 900;font-display:swap}</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wat kost de Europese CO2-prijs jouw huishouden?">
+<meta property="og:description" content="Vul je gas en kilometers in en zie de kosten per maand vanaf 2028, in vier prijspaden.">
+<meta property="og:url" content="https://tjebbel.github.io/co2-prijscheck-2028/">
+<meta property="og:image" content="https://tjebbel.github.io/co2-prijscheck-2028/assets/preview-nl.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CO2-prijscheck 2028: een oud rijtjeshuis met benzineauto betaalt in 2030 16 tot 50 euro per maand extra">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tjebbel.github.io/co2-prijscheck-2028/">
+<link rel="alternate" hreflang="nl" href="https://tjebbel.github.io/co2-prijscheck-2028/"><link rel="alternate" hreflang="en" href="https://tjebbel.github.io/co2-prijscheck-2028/en/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f3f4f6);--mute:light-dark(#4f5866,#aab2bd);--line:light-dark(#dfe3e8,#2a313b);--top:light-dark(#3b3486,#231f52);--topink:#fff;--end:light-dark(#1b2a41,#101826);--ok:light-dark(#0a7a45,#5fd39a);--red:light-dark(#c2261e,#ff6a62);--gas:light-dark(#b45309,#f0a04b);--car:light-dark(#3b3486,#a7a1f5);--soft:light-dark(#f4f4fa,#161b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px}p{margin:0 0 .6em}
+input,select,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:10px;background:var(--bg)}
+input::placeholder{color:var(--mute);opacity:1}
+input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--ok);flex:none}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.k{font-weight:600;color:var(--mute);margin:0 0 .15em;font-size:15px}.num{font-size:clamp(24px,3.6vw,32px);font-weight:800;line-height:1.1;margin:0 0 .5em}.note{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 14px;align-items:center}.grid2 label{font-size:15px;line-height:1.3}
+.check{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.wide{grid-column:1/-1}select.wide{margin-top:-6px}
+@media(max-width:440px){select.wide{margin-top:0}.grid2{grid-template-columns:minmax(0,1fr);gap:4px}.grid2 input,.grid2 select{margin-bottom:10px}.grid2 input[type=checkbox]{margin-bottom:0}}
+button,.btn{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+button.pri{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.acts,#copied,#sum,.jump{display:none!important}.band{padding:16px}body{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<style>
+.top{background:var(--top);color:var(--topink)}
+.top .wrap{display:grid;gap:clamp(16px,2.5vw,32px);grid-template-areas:"lede" "read" "form"}
+@media(min-width:880px){.top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"lede read" "form read"}}
+.lede{grid-area:lede}.lede p{max-width:56ch;font-size:17px;margin:0}.lede .note{font-size:15px;margin-top:10px;color:#fff}.lede a{color:#fff;text-underline-offset:3px}
+.panel{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(16px,2.5vw,28px)}
+.read{grid-area:read;align-self:start}#f{grid-area:form;align-content:start}
+.big{font-size:clamp(52px,10vw,84px);font-weight:800;line-height:1;margin:0 0 .15em;color:var(--red)}.big.ok{color:var(--ok)}
+.pair{margin:16px 0 6px}.pair p{margin:0 0 4px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.bar{height:20px;border-radius:6px;overflow:hidden;background:var(--line);margin:0 0 12px}.bar i{display:block;height:100%;transition:width .3s}
+#b-gas{background:var(--gas)}#b-auto{background:var(--car)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.warn{border-left:4px solid var(--red);padding:6px 0 6px 12px;margin:10px 0 0;font-weight:600}
+.tip{border-left:4px solid var(--car);padding:6px 0 6px 12px;margin:12px 0 0}
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+.jump .wrap{display:flex;gap:8px;overflow-x:auto}.jump a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:440px){.jump .wrap{gap:5px;justify-content:space-between}.jump a{padding:6px 9px;font-size:14px}}
+#f .note{grid-column:1/-1;margin:0}#f h3{grid-column:1/-1;margin:10px 0 0}#f h3:first-child{margin-top:0}
+</style>
+<div class="wrap">
+  <div class="lede">
+    <h1>CO2-prijscheck 2028</h1>
+    <p>Vanaf 2028 komt er een Europese CO2-prijs op aardgas, benzine en diesel. Vul je verbruik in en zie wat dat je huishouden kost, nu en in de jaren erna.</p>
+    <p class="note" id="lang" hidden><a href="en/">English version</a></p>
+  </div>
+
+  <section class="panel read" aria-live="polite">
+    <p class="k">Extra kosten voor jouw huishouden</p>
+    <p class="big" id="tot"></p>
+    <p id="tottekst"></p>
+    <p id="netto"></p>
+    <p class="tip" id="route" hidden></p>
+    <p class="note" id="groen"></p>
+    <div class="pair">
+      <p><span>Aardgas per maand</span><b id="t-gas"></b></p><div class="bar"><i id="b-gas"></i></div>
+      <p><span id="l-auto">Benzine per maand</span><b id="t-auto"></b></p><div class="bar"><i id="b-auto"></i></div>
+    </div>
+    <div class="figs">
+      <div><p class="k">Samen per jaar</p><p class="num" id="jaartot"></p></div>
+      <div><p class="k">Gasdeel, bovenop je energierekening</p><p class="num" id="pct"></p></div>
+      <div><p class="k">Opslag per m³ gas</p><p class="num" id="pm3"></p></div>
+      <div><p class="k" id="l-pl">Opslag per liter benzine</p><p class="num" id="pl"></p></div>
+    </div>
+    <div id="warns"></div>
+  </section>
+
+  <form class="panel grid2" id="f" autocomplete="off">
+    <h2 class="vh">Jouw gegevens</h2>
+    <h3>Je situatie</h3>
+    <label class="wide" for="sit">Wonen en verwarmen</label>
+    <select class="wide" id="sit">
+      <option value="koop" selected>Koopwoning met cv-ketel</option>
+      <option value="huur">Huurwoning met cv-ketel</option>
+      <option value="blok">Blokverwarming op gas</option>
+      <option value="net">Stadsverwarming (warmtenet)</option>
+      <option value="elek">Zonder gas (elektrisch)</option>
+    </select>
+    <h3>Je woning</h3>
+    <label class="wide" for="woning">Voorbeeldwoning</label>
+    <select class="wide" id="woning">
+      <option value="app">Nieuw klein appartement</option>
+      <option value="rij" selected>Oud klein rijtjeshuis</option>
+      <option value="vrij">Oude grote vrijstaande woning</option>
+      <option value="gem">Gemiddelde woning met gas</option>
+      <option value="cv">Huishouden met cv-ketel (TNO)</option>
+      <option value="eigen">Eigen verbruik</option>
+    </select>
+    <label for="gas">Gasverbruik per jaar (m³)<br><span class="note">gemiddeld in 2025: appartement 550, tussenwoning 770, vrijstaand 1.260</span></label><input id="gas" inputmode="numeric" value="1011">
+    <label for="rekening">Energierekening per jaar (€)<br><span class="note">gas en stroom samen; mag leeg</span></label><input id="rekening" inputmode="numeric" value="2150">
+    <h3>Je auto</h3>
+    <label class="wide" for="brandstof">Auto rijdt op</label>
+    <select class="wide" id="brandstof">
+      <option value="benzine" selected>Benzine</option>
+      <option value="diesel">Diesel</option>
+      <option value="geen">Stroom, of geen auto</option>
+    </select>
+    <label for="km">Kilometers per jaar</label><input id="km" inputmode="numeric" value="13000">
+    <label for="verbruik">Verbruik (liter per 100 km)</label><input id="verbruik" inputmode="decimal" value="6,5">
+    <label for="basis">Brandstof telt als<br><span class="note">bio telt alleen als nul met bewijs van de leverancier</span></label>
+    <select id="basis">
+      <option value="mengsel" selected>Mengsel (pomp)</option>
+      <option value="fossiel">Volledig fossiel</option>
+    </select>
+    <h3>De CO2-prijs</h3>
+    <label class="wide" for="scen">Prijspad</label>
+    <select class="wide" id="scen">
+      <option value="laag">Laag (planbureau)</option>
+      <option value="midden" selected>Midden (planbureau)</option>
+      <option value="hoog">Hoog (planbureau)</option>
+      <option value="markt">Termijnmarkt</option>
+      <option value="eigen">Eigen prijs</option>
+    </select>
+    <label for="jaar">Jaar</label>
+    <select id="jaar">
+      <option>2028</option><option>2029</option><option selected>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option><option>2035</option>
+    </select>
+    <label class="wide" for="start">Start van de CO2-prijs<br><span class="note">in de wet: 2028; uitstel is gevraagd, niet besloten</span></label>
+    <select class="wide" id="start">
+      <option value="2028" selected>2028, zoals in de wet</option>
+      <option value="2029">2029, een jaar later</option>
+      <option value="2030">2030, zoals vier landen vragen</option>
+    </select>
+    <label for="prijs">CO2-prijs (€ per ton)</label><input id="prijs" inputmode="decimal" value="86">
+    <label for="comp">Compensatie die je verwacht per jaar (€)<br><span class="note">er is geen algemene compensatie besloten</span></label><input id="comp" inputmode="numeric" value="" placeholder="0">
+    <label class="check" for="btw"><input type="checkbox" id="btw" checked> Reken 21% btw mee</label>
+    <p class="note">Ingevuld met voorbeelden van het Planbureau voor de Leefomgeving: een oud klein rijtjeshuis en 13.000 km per jaar. Je jaarverbruik van gas staat op je jaarafrekening.</p>
+  </form>
+</div>
+</header>
+
+<nav class="band jump" aria-label="Onderdelen van de pagina">
+<div class="wrap">
+  <a href="#paden">Prijzen</a><a href="#maatregelen">Maatregelen</a><a href="#steun">Steun</a><a href="#uitleg">Uitleg</a>
+</div>
+</nav>
+<main>
+
+<section class="band mid">
+<style>
+.mid .wrap{display:grid;gap:clamp(28px,4vw,48px)}
+.card{background:var(--soft);border-radius:16px;padding:16px;max-width:760px}
+.card .uit{margin:14px 0 0;font-weight:600}
+#chart{display:block;width:100%;height:250px;max-width:900px;margin:6px 0 18px}
+#chart .ax{font-size:12px;fill:var(--mute)}#chart .lb{font-size:12px;font-weight:800}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}thead th{font-size:14px;color:var(--mute);font-weight:600;vertical-align:bottom}
+.sel{font-weight:800;background:var(--soft)}tr.yr th{font-weight:800}
+#rows tr:last-child th,#rows tr:last-child td{border-top:2px solid var(--ink);font-weight:800}
+#cmp th:first-child{font-weight:600}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.cards .card{max-width:none}.cards .card p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){#yt{min-width:0;font-size:13px}#yt th,#yt td{padding:8px 3px}#yt thead th{font-size:12px}#yt .bc,#yt thead th:last-child,#yt tr>:last-child:empty,#yt.own tr>:nth-child(2){display:none}}
+h3.sub{margin-top:28px}.cards .card .src{margin-top:10px;font-size:14px}
+@media(max-width:600px){#cmp{min-width:0}#cmp thead{display:none}#cmp,#cmp tbody{display:block}#cmp tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}#cmp th{grid-column:1/-1;border:0;font-weight:800;padding:4px 8px}#cmp td{border:0;padding:4px 8px;text-align:left}#cmp td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}}
+td.bc{width:18%;min-width:80px}td.bc .bar{margin:0;height:14px}td.bc .bar i{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#sum{width:100%;min-height:240px;margin-top:12px;padding:10px;border:1px solid var(--mute);border-radius:10px;background:var(--bg)}
+</style>
+<div class="wrap">
+  <div id="paden">
+    <h2>Vier prijspaden, 2028 tot en met 2035</h2>
+    <p class="note">De CO2-prijs ontstaat op een Europese markt en staat dus niet vast. De grafiek toont de prijs per ton in vier prijspaden. De tabel toont wat elk pad jouw huishouden per jaar kost. Je keuze is gemarkeerd.</p>
+    <svg id="chart" role="img" aria-label="CO2-prijs per ton per jaar in vier prijspaden"></svg>
+    <div class="tw" tabindex="0" role="region" aria-label="Kosten per jaar en prijspad">
+      <table id="yt">
+        <thead id="head"></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="maatregelen">
+    <h2>Wat een maatregel scheelt</h2>
+    <p class="note">Isolatie, een warmtepomp of een elektrische auto besparen gas of brandstof. Minder verbruik betekent ook minder CO2-prijs, en dus een kortere terugverdientijd.</p>
+    <div class="card">
+      <div class="grid2">
+        <label for="vb">Voorbeeld van een maatregel<br><span class="note">isolatie: tussenwoning zonder isolatie</span></label>
+        <select id="vb">
+          <option value="" selected>Eigen getallen</option>
+          <option value="spouw">Spouwmuurisolatie</option>
+          <option value="vloer">Vloerisolatie</option>
+          <option value="dak">Isolatie van een schuin dak</option>
+          <option value="glas">HR++ glas (was enkel glas)</option>
+          <option value="hybride">Hybride warmtepomp</option>
+        </select>
+        <label for="besp">Gas dat je bespaart per jaar (m³)<br><span class="note">voorbeeld; neem het getal uit je energieadvies</span></label><input id="besp" inputmode="numeric" value="300">
+        <label for="kosten">Kosten van de maatregel, na subsidie (€)</label><input id="kosten" inputmode="numeric" value="" placeholder="bijvoorbeeld 4000">
+        <label for="gasprijs">Je gasprijs (€ per m³)<br><span class="note">ingevuld: gemiddelde van januari 2026; kijk in je contract</span></label><input id="gasprijs" inputmode="decimal" value="1,31">
+        <label class="check" for="ev"><input type="checkbox" id="ev"> De auto wordt elektrisch</label>
+      </div>
+      <p class="note">De isolatievoorbeelden komen van Milieu Centraal (maart 2025). De besparing is omgerekend van euro naar m³ met de gasprijs van € 1,42 uit die bron. De kosten zijn na subsidie bij twee of meer isolatiemaatregelen; bij één is de subsidie de helft. De hybride warmtepomp rekent met metingen van RVO: 65% van jouw gasverbruik minder, en 2,6 kWh stroom voor elke bespaarde m³.</p>
+      <p class="uit" id="maat"></p>
+      <p class="uit" id="tvt"></p>
+    </div>
+    <h3 class="sub">Maatregelen naast elkaar</h3>
+    <p class="note">Terugverdientijd in jaren, met de CO2-prijs van het gekozen jaar in elk prijspad. De isolatievoorbeelden gelden voor een tussenwoning zonder isolatie; de warmtepomp rekent met jouw gasverbruik. Tel de besparingen niet op: na isolatie bespaart een warmtepomp minder.</p>
+    <div class="tw" id="cmpwrap" tabindex="0" role="region" aria-label="Maatregelen vergeleken">
+      <table id="cmp">
+        <thead id="cmphead"></thead>
+        <tbody id="cmprows"></tbody>
+      </table>
+    </div>
+    <p class="uit" id="cmpnote"></p>
+    <p id="cmpev"></p>
+    <div class="acts">
+      <button type="button" class="pri" id="copy">Kopieer samenvatting</button>
+      <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Deel via WhatsApp</a>
+      <button type="button" id="link" hidden>Kopieer link met deze invoer</button>
+      <button type="button" id="print">Afdrukken</button>
+      <button type="button" id="reset">Voorbeeld herstellen</button>
+    </div>
+    <p class="note" id="copied" role="status"></p>
+    <textarea id="sum" readonly hidden aria-label="Samenvatting"></textarea>
+  </div>
+
+  <div id="steun">
+    <h2>Steun en regelingen</h2>
+    <p class="note">Een bedrag voor alle huishoudens is niet besloten. Wel is er gerichte hulp. Stand van 26 december 2026; bedragen en voorwaarden kunnen nog wijzigen.</p>
+    <div class="cards">
+      <div class="card"><h3>Advies en kleine klussen</h3><p>Via het Energiehuis komen er energiecoaches en fixers voor kwetsbare huishoudens. De start is verwacht in de eerste helft van 2027.</p><p class="src">Bron: <a href="https://www.salarisvanmorgen.nl/2026/12/17/extra-geld-beschikbaar-voor-overstapsubsidieregeling-gebruikte-elektrische-personenautos/">Salaris Vanmorgen</a></p></div>
+      <div class="card"><h3>Lenen zonder rente</h3><p>Heb je een eigen woning en is het verzamelinkomen van jou en je partner lager dan € 60.000? Dan leen je bij het Nationaal Warmtefonds zonder rente, tot € 29.000. Daarboven betaal je wel rente. Kun je de maandlast niet dragen, dan is er een lening tot € 10.000 die je de eerste vijf jaar niet aflost.</p><p class="src">Bron: <a href="https://www.consumentenbond.nl/energiebesparende-maatregelen/warmtefonds">Consumentenbond</a></p></div>
+      <div class="card"><h3>Subsidie op isolatie en warmtepomp</h3><p>De subsidie ISDE loopt door in 2027; aanvragen kan vanaf 5 januari. Bij twee of meer isolatiemaatregelen verdubbelt het bedrag. Voor een warmtepomp met buitenunit daalt het bedrag van € 225 naar € 120 per kW.</p><p class="src">Bron: <a href="https://www.rvo.nl/subsidies-financiering/isde-wat-wijzigt-er-2027">RVO</a></p></div>
+      <div class="card"><h3>Tweedehands elektrische auto</h3><p>Volgens het concept krijg je € 6.000 bij een inkomen van € 13.300 tot € 28.800, en € 4.000 tot € 37.400. Je laat dan een oude benzine- of dieselauto slopen die minstens een jaar op je naam staat. De regeling is nog niet open.</p><p class="src">Bron: <a href="https://www.elektrischeauto.nl/nieuws/meer-geld-voor-subsidie-gebruikte-elektrische-auto-ook-inkomensgrenzen-aangepast/">Elektrischeauto.nl</a></p></div>
+      <div class="card"><h3>Als je huurt</h3><p>Huurwoningen met energielabel E, F of G worden vanaf 2029 uitgefaseerd. Je mag je verhuurder zelf om isolatie vragen; dat heet het initiatiefrecht. De huur kan daardoor stijgen, in verhouding tot de kosten.</p><p class="src">Bron: <a href="https://www.denhaag.nl/nl/verbouwen-en-wonen/duurzaam-wonen/initiatiefrecht-voor-huurders/">gemeente Den Haag</a></p></div>
+      <div class="card"><h3>Het geld erachter</h3><p>Het Sociaal Klimaatplan is ongeveer € 960 miljoen voor 2026 tot en met 2032. Daarvan komt € 720 miljoen uit het Europese fonds dat met de opbrengst van de CO2-prijs wordt gevuld.</p><p class="src">Bron: <a href="https://www.salarisvanmorgen.nl/2026/12/17/extra-geld-beschikbaar-voor-overstapsubsidieregeling-gebruikte-elektrische-personenautos/">Salaris Vanmorgen</a></p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band end" id="uitleg">
+<style>
+.end{background:var(--end);color:#fff}
+.end .wrap{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:880px){.end .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.end ul{margin:0 0 1em;padding-left:1.2em}.end li{margin:0 0 .5em;max-width:70ch}
+.end a{color:#fff;text-underline-offset:3px}.end .note{color:#e6ecf5}
+.more{margin:14px 0}.more summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}.more summary::before{content:'+';font-size:22px;line-height:1;width:18px}.more[open] summary::before{content:'–'}.more summary::-webkit-details-marker{display:none}.more ul{margin-top:8px}
+</style>
+<div class="wrap">
+  <div>
+    <h2>Zo rekent de hulp</h2>
+    <p>De hulp vermenigvuldigt je verbruik met de uitstoot per m³ of liter en met de CO2-prijs per ton. Daar komt 21% btw bij.</p>
+    <p>De prijs staat niet vast. Daarom zie je vier prijspaden: drie van het Planbureau voor de Leefomgeving en de prijs op de termijnmarkt.</p>
+    <p>Elk getal heeft een bron. De volledige uitleg staat hieronder.</p>
+    <details class="more">
+    <summary>Alle aannames en rekenregels</summary>
+    <ul>
+      <li>De CO2-prijs heet officieel ETS2. Leveranciers van gas en brandstof kopen uitstootrechten en rekenen de kosten door in hun prijs.</li>
+      <li>Kosten zijn je verbruik maal de uitstoot per eenheid maal de CO2-prijs. De hulp rekent met 1,779 kg CO2 per m³ aardgas, 2,176 kg per liter benzine en 2,468 kg per liter diesel. De factor voor aardgas volgt ook uit de brandstoffenlijst van RVO: 31,65 MJ per m³ maal 56,2 kg CO2 per GJ.</li>
+      <li>Voor benzine en diesel is dat het mengsel aan de pomp (E10 en B7), waarin het biodeel niet meetelt. Het planbureau rekent voor 2030 met 8 tot 10% biobrandstof, dus de opslag kan iets lager uitvallen.</li>
+      <li>Biobrandstof telt alleen als nul wanneer de leverancier zelf het bio-aandeel en de duurzaamheid aantoont. Lukt dat niet, dan telt de brandstof als fossiel. Volgens de toelichting bij de Nederlandse regeling schat de emissieautoriteit dat ongeveer de helft van de leveringen aan wegvervoer en binnenvaart via een keten loopt waarin dat bewijs ontbreekt.</li>
+      <li>Kies daarom bij ‘Brandstof telt als’ ook eens ‘Volledig fossiel’. Benzine kost dan ongeveer 11% meer en diesel 7%: 2,414 en 2,652 kg CO2 per liter. Duitse cijfers rekenen zo: tot 15,6 cent per liter benzine bij € 65 per ton, zonder btw.</li>
+      <li>Drie prijspaden komen van het Planbureau voor de Leefomgeving: € 57, € 86 en € 135 per ton in 2030, in euro’s van 2025. Laag blijft gelijk; midden en hoog stijgen tot 2030 met 10% per jaar.</li>
+      <li>Voor 2028 en 2029 rekent de hulp die 10% terug. Voor 2035 geeft het planbureau in de Klimaat- en Energieverkenning 2026 € 139 per ton, met een bandbreedte van € 57 tot € 202. De jaren tussen 2030 en 2035 vult de hulp zelf in met een vaste stijging per jaar: 10% in het middenpad en 8,4% in het hoge pad.</li>
+      <li>Het vierde pad is de termijnprijs voor levering in december 2028: € 43,50 per ton op 18 december 2026, in de hulp afgerond op € 44. Op 4 december was dat € 67 en op 11 december € 59. De bron geeft geen reden voor de daling, en er wordt in deze markt weinig gehandeld. De hulp houdt de prijs voor alle jaren gelijk, en dat is ook een aanname.</li>
+      <li>Boven ongeveer € 56 per ton komen er extra uitstootrechten op de markt, 40 miljoen per keer, om de prijs te dempen. De Raad van de EU nam dat besluit op 9 oktober 2026; de reserve blijft ook na 2030 bestaan. Een harde bovengrens is het niet.</li>
+      <li>Analisten lopen ver uiteen. Voor 2030 noemen zij prijzen van iets boven € 60 tot € 149 per ton, en één raming loopt tot € 259. De drie scenario’s van het planbureau vallen binnen die bandbreedte.</li>
+      <li>Voor 2035 verwacht één marktanalist ongeveer € 214 per ton. Dat ligt boven de bovengrens van het planbureau en dus boven het hoge pad van deze hulp.</li>
+      <li>De Europese Centrale Bank en de Europese Commissie rekenen voor 2028 met € 55 per ton. De termijnprijs gebruiken zij niet, omdat er nog te weinig wordt gehandeld.</li>
+      <li>De start in 2028 staat in de wet, maar is politiek niet rustig. Polen, Hongarije, Slowakije en Tsjechië vroegen in november 2026 om uitstel tot 2030. Acht landen, waaronder Nederland en Duitsland, willen vasthouden aan 2028. De milieuministers werden het op 11 december 2026 niet eens. Zonder nieuw besluit blijft 1 januari 2028 gelden.</li>
+      <li>De eerste veilingen van uitstootrechten staan voor januari 2027 gepland. Dan komt er een prijs uit een echte veiling, naast de dunne termijnmarkt van nu. Tsjechië vroeg op 21 december 2026 om die veilingen uit te stellen.</li>
+      <li>Ter vergelijking: de accijns op benzine komt volgens het planbureau nu al neer op € 360 per ton CO2, en de energiebelasting op aardgas op € 338. De CO2-prijs komt daar bovenop.</li>
+      <li>TNO rekent in zijn prognose van de energierekening met 13 cent per m³ gas in 2028 en 17 cent in 2031, zonder btw. Het middenpad van deze hulp komt binnen één cent op dezelfde bedragen uit.</li>
+      <li>Los van de CO2-prijs wordt gas duurder door de bijmengverplichting voor groen gas: volgens TNO 2 cent per m³ in 2027, oplopend tot 9 cent in 2031, zonder btw. De hulp toont dat bedrag apart onder het resultaat en telt het niet mee in het totaal. Na 2031 houdt de hulp het bedrag van 2031 aan.</li>
+      <li>Heb je stadsverwarming? Dan verbrand je zelf geen gas, maar het maximale warmtetarief volgt de gasprijs. TNO rekent zonder btw op € 92 in 2029, € 101 in 2030 en € 111 in 2031; de hulp telt daar 21% btw bij. Kies bij ‘Je situatie’ voor stadsverwarming om dat te zien; het bedrag telt niet mee in het totaal.</li>
+      <li>Heb je een vast gascontract? Volgens de toezichthouder ACM mag de leverancier een vaste prijs niet tussentijds verhogen omdat de CO2-prijs ingaat. De prijs zit dan in het tarief van je volgende contract.</li>
+      <li>Zonder btw komt de hulp voor gas uit op de bedragen in het rapport van het planbureau, en voor benzine binnen 6%. Over de CO2-prijs komt ook 21% btw.</li>
+      <li>De gemiddelde woning met gas verbruikt 928 m³ per jaar bij een energierekening van € 1.993 (CBS, januari 2026). De gasprijs van € 1,31 per m³ is levering plus energiebelasting uit dezelfde cijfers, gedeeld door dat verbruik.</li>
+      <li>Het CBS telde in 2025 gemiddeld 790 m³ gas per woning: appartement 550, tussenwoning 770, hoekwoning 890, twee-onder-een-kap 1.010 en vrijstaand 1.260 m³ (voorlopige cijfers). Daarin zitten ook woningen zonder gas, dus een woning met gas verbruikt gemiddeld meer. Je eigen jaarafrekening is het beste getal.</li>
+      <li>De voorbeelden bevatten twee gemiddelden. De ‘gemiddelde woning met gas’ verbruikt 928 m³ (CBS, januari 2026). Het ‘huishouden met cv-ketel’ verbruikt 1.135 m³ bij een energierekening van € 2.390 (TNO, 2026). De groepen en de meetmethode verschillen. Vul je eigen verbruik in als je dat weet.</li>
+      <li>Voor de hybride warmtepomp rekent de hulp met de Installatiemonitor 3.0 van RVO (2026). In het rekenvoorbeeld daarvan daalt het gasverbruik van 1.200 naar 420 m³, dus met 65%, en kost elke bespaarde m³ 2,6 kWh stroom. De hulp rekent met € 0,26 per kWh. De kosten zijn € 6.200 min € 1.955 subsidie in 2027 voor een slim toestel van 4 kW. De gemeten woningen zijn groter dan gemiddeld en hebben bijna allemaal zonnepanelen. Bespaart jouw toestel 53% in plaats van 65%, dan duurt het terugverdienen zonder CO2-prijs ruim twee jaar langer.</li>
+      <li>De terugverdientijd is de kosten gedeeld door de besparing per jaar, zonder rente. Met CO2-prijs telt de opslag van het gekozen jaar bij je gasprijs op. In de vergelijking gebeurt dat voor elk prijspad apart.</li>
+      <li>Over een algemene compensatie is niets besloten. Nederland besteedt tot en met 2032 ongeveer € 960 miljoen aan gerichte hulp: energiecoaches en fixers, renteloze leningen en subsidie op een tweedehands elektrische auto voor lage inkomens.</li>
+      <li>In het plan van februari 2026 stond ook een Publiek Energiefonds, met tijdelijke steun voor lage inkomens met hoge energiekosten. Het bericht over de goedkeuring van december 2026 noemt dat fonds niet.</li>
+      <li>Huur je, of heb je blokverwarming? De CO2-prijs werkt hetzelfde: hij zit in de prijs van het gas. Bij blokverwarming betaal je hem via de servicekosten. Volgens Aedes, de vereniging van woningcorporaties, stijgen de energiekosten voor huurders.</li>
+    </ul>
+    </details>
+    <p class="note">Een indicatie, geen financieel advies. De echte prijs hangt af van de markt. Wie elektrisch rijdt en zonder gas verwarmt, betaalt deze CO2-prijs niet. Wat je invult, blijft alleen in deze browser bewaard.</p>
+    <p class="note" id="credit" hidden>Gemaakt door Tjebbe Lodeizen. Broncode, data en toelichting staan in de repository bij deze pagina.</p>
+  </div>
+  <div>
+    <h2>Bronnen</h2>
+    <details class="more">
+    <summary>Toon alle bronnen</summary>
+    <ul>
+      <li><a href="https://www.pbl.nl/downloads/pbl-2026-ets2-en-de-gevolgen-voor-huishoudens-5921pdf">Het ETS2 en de gevolgen voor Nederlandse huishoudens</a>, Planbureau voor de Leefomgeving, 11 mei 2026</li>
+      <li><a href="https://www.pbl.nl/actueel/nieuws/kosten-europese-co2-beprijzing-gaan-sterk-varieren-tussen-huishoudens">Kosten Europese CO2-beprijzing gaan sterk variëren tussen huishoudens</a>, Planbureau voor de Leefomgeving, 11 mei 2026</li>
+      <li><a href="https://www.pbl.nl/system/files/document/2026-09/pbl-2026-klimaat-en-energieverkenning-2026-6050.pdf">Klimaat- en Energieverkenning 2026</a>, Planbureau voor de Leefomgeving, versie van 26 november 2026</li>
+      <li><a href="https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html">Eurosystem staff macroeconomic projections, December 2026</a>, Europese Centrale Bank, 17 december 2026</li>
+      <li><a href="https://uploads.transportenvironment.org/production/files/ETS2_briefing-FINAL_08_12.pdf?dm=1765187102">Making ETS2 work</a>, Transport &amp; Environment, december 2025</li>
+      <li><a href="https://www.cbs.nl/nl-nl/cijfers/detail/81528NED">Energieverbruik particuliere woningen; woningtype en regio's</a>, CBS, gewijzigd op 31 augustus 2026</li>
+      <li><a href="https://co2emissiefactoren.nl/media/archive/Wijzigingenlijst_emissiefactoren_2015-2026.pdf">Wijzigingenlijst emissiefactoren 2015–2026</a>, CO2emissiefactoren.nl</li>
+      <li><a href="https://advantag.de/en/2026/12">Emissions Trading / Carbon Market News</a>, Advantag, 7, 14 en 21 december 2026</li>
+      <li><a href="https://internetconsultatie.nl/regelinghandelinemissierechten/document/13066">Toelichting bij de wijziging van de Regeling handel in emissierechten</a>, minister van Klimaat en Groene Groei, zonder datum</li>
+      <li><a href="https://www.kem.gov.lv/sites/kem/files/media_file/policy_ets_ets2_gd_mrr_ets2_guidance_en.pdf">General guidance for ETS2 regulated entities</a>, Europese Commissie, 8 oktober 2025</li>
+      <li><a href="https://zoek.officielebekendmakingen.nl/blg-1270687.pdf">Prognose energierekening huishoudens 2026-2031</a>, TNO, september 2026</li>
+      <li><a href="https://www.acm.nl/nl/publicaties/energieleveranciers-mogen-contracten-met-vaste-prijs-niet-aanpassen-als-ets-2-en-bijmengverplichting-groen-gas-ingaan">Energieleveranciers mogen contracten met vaste prijs niet aanpassen als ETS-2 ingaat</a>, ACM, 6 augustus 2026</li>
+      <li><a href="https://www.cfp.energy/en/insights/eu-ets-review-december-update">EU ETS Review, December update</a>, CFP Energy, 15 december 2026</li>
+      <li><a href="https://www.asnbank.nl/downloads/praatplaat-tussenwoning.html">Zoveel kan je klant besparen, tussenwoning</a>, ASN Bank met cijfers van Milieu Centraal, maart 2025</li>
+      <li><a href="https://byteseu.com/2607034">Czech PM Babis asks EU to delay first auctions of new carbon trading system</a>, Reuters, overgenomen door Bytes Europe, 22 december 2026</li>
+      <li><a href="https://wnl.tv/2026/11/24/nederland-dringt-in-brussel-aan-op-invoering-co2-heffing-energiedeskundige-waarschuwt-gaat-uiteindelijk-om-honderden-euros-per-jaar">Nederland dringt aan op invoering CO2-heffing</a>, WNL, 24 november 2026</li>
+      <li><a href="https://zoek.officielebekendmakingen.nl/dossier/kst-22112-4258.pdf">Kamerbrief over het Sociaal Klimaatplan</a>, staatssecretaris van Sociale Zaken en Werkgelegenheid, 6 februari 2026</li>
+      <li><a href="https://apiback.eerstekamer.nl/9370000/1/j4nvi0xeni9vr2l_j9vvksvji1pf4wd/vmuspyzdsmta/f=/vmurpylndoyc.pdf">Kamerbrief over het uitstel van ETS2 en vijf voorstellen van de Europese Commissie</a>, 2 februari 2026</li>
+      <li><a href="https://ieu-monitoring.com/editorial/business/eu-council-adopts-stronger-ets2-market-stability-rules-ahead-of-2028-launch/1251864/">Persbericht van de Raad van de EU over de marktstabiliteitsreserve</a>, 9 oktober 2026, overgenomen door IEU Monitoring</li>
+      <li><a href="https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/08/EPRS_BRI(2025)772878.html">ETS2: status and concerns</a>, onderzoeksdienst van het Europees Parlement, 31 augustus 2026</li>
+      <li><a href="https://en2x.de/wp-content/uploads/2025/12/251222_en2x-Pressemitteilung_Mehrkosten-fuer-den-Klimaschutz-2026.pdf">Mehrkosten für den Klimaschutz 2026</a>, en2x, 22 december 2025</li>
+      <li><a href="https://www.rvo.nl/sites/default/files/2026-06/Nederlandse-energiedragerlijst-versie-januari-2026.pdf">Nederlandse lijst van energiedragers en standaard CO2-emissiefactoren</a>, RVO, januari 2026</li>
+      <li><a href="https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2026/de-energierekening-januari-2026?onepage=true">De energierekening, januari 2026</a>, CBS</li>
+      <li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/euro960-miljoen-om-energierekening-huishoudens-en-kleine-ondernemers-te-verlagen">€ 960 miljoen om energierekening huishoudens en kleine ondernemers te verlagen</a>, Rijksoverheid, 16 december 2026</li>
+      <li><a href="https://www.rvo.nl/subsidies-financiering/isde-wat-wijzigt-er-2027">ISDE: wat wijzigt er vanaf 2027?</a>, RVO, gecontroleerd op 21 december 2026</li>
+      <li><a href="https://www.salarisvanmorgen.nl/2026/12/17/extra-geld-beschikbaar-voor-overstapsubsidieregeling-gebruikte-elektrische-personenautos/">Extra geld beschikbaar voor overstapsubsidieregeling gebruikte elektrische personenauto’s</a>, Salaris Vanmorgen, 17 december 2026</li>
+      <li><a href="https://www.elektrischeauto.nl/nieuws/meer-geld-voor-subsidie-gebruikte-elektrische-auto-ook-inkomensgrenzen-aangepast/">Meer geld voor subsidie gebruikte elektrische auto, ook inkomensgrenzen aangepast</a>, Elektrischeauto.nl, 17 december 2026</li>
+      <li><a href="https://www.denhaag.nl/nl/verbouwen-en-wonen/duurzaam-wonen/initiatiefrecht-voor-huurders/">Initiatiefrecht voor huurders</a>, gemeente Den Haag, gewijzigd op 24 september 2026</li>
+      <li><a href="https://aedes.nl/europa/emissiehandelssysteem-ets2-gaat-tot-hogere-energiekosten-leiden">Emissiehandelssysteem ETS2 gaat tot hogere energiekosten leiden</a>, Aedes, 8 november 2024</li>
+      <li><a href="https://kennisdelen.rvo.nl/file/download/a29e1ec4-ad00-4a5b-ba62-287ca7602ddf/Installatiemonitor_3_eindrapportage_v1.02.pdf">Installatiemonitor 3.0, de warmtepomp in de gebouwde omgeving</a>, BDH voor RVO, Netbeheer Nederland en Techniek Nederland, 15 juni 2026</li>
+      <li><a href="https://www.consumentenbond.nl/energiebesparende-maatregelen/warmtefonds">Nationaal Warmtefonds</a>, Consumentenbond, rente van 19 november 2026</li>
+      <li><a href="https://www.cbs.nl/nl-nl/cijfers/detail/85592NED">Gemiddelde energietarieven voor consumenten</a>, CBS, gewijzigd op 8 december 2026</li>
+    </ul>
+    </details>
+    <p class="note">Versie 4.2, gelezen op 19, 24, 25 en 26 december 2026. De verplichting voor leveranciers begint op 1 januari 2028 (Verordening (EU) 2026/667).</p>
+    <p class="note">Cijfers van het PBL en het CBS zijn hergebruikt onder de licentie CC BY 4.0. Het PBL en het CBS onderschrijven deze rekenhulp niet.</p>
+  </div>
+</div>
+</section>
+
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const WEB = document.documentElement.dataset.build === 'web';
+  const EF = {gas: 1.779, benzine: 2.176, diesel: 2.468}, EFF = {benzine: 2.414, diesel: 2.652};
+  const MARKT = {prijs: 43.5, datum: '18 december 2026'};
+  const BASE = {laag: 57, midden: 86, hoog: 135, markt: MARKT.prijs}, GROW = {laag: 0, midden: 0.1, hoog: 0.1, markt: 0}, GROW_NA = {hoog: 0.084};
+  const SCN = {laag: 'Laag', midden: 'Midden', hoog: 'Hoog', markt: 'Markt'}, KEYS = Object.keys(BASE);
+  const COL = {laag: 'var(--ok)', midden: 'var(--gas)', hoog: 'var(--red)', markt: 'var(--car)', eigen: 'var(--ink)'};
+  const YEARS = [2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035];
+  const path = (k, y) => Math.round(BASE[k] * Math.pow(1 + (y > 2030 && k in GROW_NA ? GROW_NA[k] : GROW[k]), y - 2030));
+  const MEASURES = {spouw: [176, 400, 0], vloer: [85, 1530, 0], dak: [324, 3800, 0], glas: [239, 3400, 0], hybride: [0, 4245, 2.6 * 0.26]};
+  const HYB = 0.65, GROEN = {2028: 0.0288, 2029: 0.0429, 2030: 0.0642, 2031: 0.094};
+  const mgas = (k, gas) => k === 'hybride' ? Math.round(HYB * gas) : Math.min(MEASURES[k][0], gas);
+  const NOGAS = ['net', 'elek'];
+  const HOMES = {app: {gas: 556, bill: 1400}, rij: {gas: 1011, bill: 2150}, vrij: {gas: 1870, bill: 3480}, gem: {gas: 928, bill: 1993}, cv: {gas: 1135, bill: 2390}};
+  const FUEL = {benzine: 'benzine', diesel: 'diesel'};
+  const nums = ['gas', 'rekening', 'km', 'verbruik', 'prijs', 'comp', 'besp', 'kosten', 'gasprijs'];
+  const ints = ['gas', 'rekening', 'km', 'comp', 'besp', 'kosten'];
+  const sels = ['sit', 'woning', 'brandstof', 'basis', 'scen', 'jaar', 'start', 'vb'], checks = ['btw', 'ev'];
+  $('scen').querySelector('[value=markt]').textContent = 'Termijnmarkt, ' + MARKT.datum;
+  const STORE = ['co2-prijscheck-v4', 'co2-prijscheck-v3', 'co2-prijscheck-v2', 'co2-prijscheck-v1'], defaults = {};
+  [...nums, ...sels].forEach(i => defaults[i] = $(i).value);
+  checks.forEach(i => defaults[i] = $(i).checked);
+  const eur = new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+  const eur2 = new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const n0 = new Intl.NumberFormat('nl-NL', {maximumFractionDigits: 0});
+  const n1 = new Intl.NumberFormat('nl-NL', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const n2 = new Intl.NumberFormat('nl-NL', {maximumFractionDigits: 2});
+  const txt = (id, s) => { $(id).textContent = s; };
+  const val = i => {
+    let s = String($(i).value).replace(/[^\d,.]/g, '');
+    if (ints.includes(i)) s = s.replace(/[.,](?=\d{3}(?!\d))/g, '');
+    else if (s.includes(',')) s = s.replace(/\./g, '');
+    return Math.max(0, parseFloat(s.replace(',', '.')) || 0);
+  };
+  const cent = v => n1.format(v * 100) + ' cent';
+  const jr = v => n1.format(v) + ' jaar';
+
+  function inputs() {
+    const sit = has('sit', $('sit').value) ? $('sit').value : 'koop', nogas = NOGAS.includes(sit);
+    const gas = nogas ? 0 : Math.min(val('gas'), 100000), fuel = $('brandstof').value in FUEL ? $('brandstof').value : 'geen';
+    const km = Math.min(val('km'), 300000), use = Math.min(val('verbruik'), 40);
+    const scen = $('scen').value in BASE ? $('scen').value : 'eigen', year = YEARS.includes(+$('jaar').value) ? +$('jaar').value : 2030;
+    const start = [2028, 2029, 2030].includes(+$('start').value) ? +$('start').value : 2028;
+    const m = MEASURES[$('vb').value];
+    return {sit, nogas, stroom: m ? m[2] * val('besp') : 0, gas, fuel, km, use, start, fossil: $('basis').value === 'fossiel', liters: fuel === 'geen' ? 0 : km * use / 100, price: Math.min(val('prijs'), 2000), scen, year,
+      own: scen === 'eigen', vat: $('btw').checked, bill: Math.min(val('rekening'), 1e6), comp: Math.min(val('comp'), 1e5),
+      besp: Math.min(val('besp'), gas), ev: $('ev').checked, kosten: Math.min(val('kosten'), 1e7), gasprijs: Math.min(val('gasprijs'), 20)};
+  }
+  function cost(x, price, gas, liters) {
+    const k = price / 1000 * (x.vat ? 1.21 : 1), ef = (x.fossil ? EFF : EF)[x.fuel] || 0;
+    const g = gas * EF.gas * k, a = liters * ef * k;
+    return {g, a, tot: g + a, pm3: EF.gas * k, pl: ef * k};
+  }
+  function calc() {
+    if ($('vb').value === 'hybride') $('besp').value = mgas('hybride', Math.min(val('gas'), 100000));
+    const x = inputs(), off = !x.own && x.year < x.start, p = off ? 0 : x.price, now = cost(x, p, x.gas, x.liters), full = cost(x, x.price, x.gas, x.liters);
+    const after = cost(x, p, x.gas - x.besp, x.ev ? 0 : x.liters);
+    const yrs = YEARS.map(y => { const on = y >= x.start, o = {y, eigen: on ? full.tot : 0}; KEYS.forEach(k => o[k] = on ? cost(x, path(k, y), x.gas, x.liters).tot : 0); return o; });
+    const sum = {}; [...KEYS, 'eigen'].forEach(k => sum[k] = yrs.reduce((a, o) => a + o[k], 0));
+    const can = x.kosten > 0 && x.besp > 0 && x.gasprijs > 0 && x.besp * x.gasprijs > x.stroom;
+    const on = x.year >= x.start, m3 = k => on ? cost(x, path(k, x.year), 1, 0).g : 0, P3 = ['laag', 'midden', 'hoog'];
+    const pay = (kosten, gas, stroom, extra) => { const b = gas * (x.gasprijs + extra) - stroom; return kosten > 0 && b > 0 ? kosten / b : null; };
+    const cmp = Object.keys(MEASURES).map(k => { const M = MEASURES[k], gas = mgas(k, x.gas), st = M[2] * gas;
+      return {k, gas, kosten: M[1], pb: pay(M[1], gas, st, 0), p: P3.map(s => pay(M[1], gas, st, m3(s)))}; });
+    if (!$('vb').value && x.kosten > 0 && x.besp > 0) cmp.push({k: 'eigen', gas: x.besp, kosten: x.kosten, pb: pay(x.kosten, x.besp, 0, 0), p: P3.map(s => pay(x.kosten, x.besp, 0, m3(s)))});
+    const evs = P3.map(s => on ? cost(x, path(s, x.year), 0, x.liters).a : 0);
+    return {x, now, after, off, saved: now.tot - after.tot, yrs, sum, col: x.own ? 'eigen' : x.scen, cmp, evs, P3,
+      pb: can ? x.kosten / (x.besp * x.gasprijs - x.stroom) : null, pbc: can ? x.kosten / (x.besp * (x.gasprijs + now.pm3) - x.stroom) : null};
+  }
+  let last = null;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  function chart(r) {
+    const x = r.x, svg = $('chart'); svg.textContent = '';
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 640), H = 250, L = 46, R = 62, T = 12, B = 28;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const keys = [...KEYS, ...(x.own ? ['eigen'] : [])], pr = (k, y) => k === 'eigen' ? x.price : path(k, y);
+    const top = Math.max(50, ...keys.flatMap(k => [pr(k, 2028), pr(k, 2035)]));
+    const step = top > 800 ? 500 : top > 400 ? 200 : top > 200 ? 100 : 50, ymax = Math.ceil(top / step) * step;
+    const X = y => L + (y - 2028) / 7 * (W - L - R), Y = v => T + (1 - v / ymax) * (H - T - B);
+    const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
+    for (let v = 0; v <= ymax; v += step) { el('line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)'}); el('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'ax'}, '€ ' + v); }
+    YEARS.forEach((y, i) => { if (W >= 460 || i % 2 === 0) el('text', {x: X(y), y: H - 8, 'text-anchor': 'middle', class: 'ax'}, String(y)); });
+    keys.forEach(k => el('polyline', {points: YEARS.map(y => X(y).toFixed(1) + ',' + Y(pr(k, y)).toFixed(1)).join(' '), fill: 'none', stroke: COL[k], 'stroke-width': k === r.col ? 4 : 2,
+      'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': k === 'eigen' ? '6 5' : 'none', 'data-k': k}));
+    const lab = keys.map(k => ({k, y: Y(pr(k, 2035))})).sort((a, b) => a.y - b.y);
+    lab.forEach((o, i) => { if (i && o.y - lab[i - 1].y < 14) o.y = lab[i - 1].y + 14; });
+    lab.forEach(o => el('text', {x: W - R + 8, y: o.y + 4, class: 'lb', fill: COL[o.k]}, SCN[o.k] || 'Eigen'));
+    if (!x.own) el('circle', {cx: X(x.year), cy: Y(x.price), r: 6, fill: COL[r.col], stroke: 'var(--bg)', 'stroke-width': 2});
+  }
+
+  function render() {
+    const r = last = calc(), x = r.x, c = r.now, none = c.tot < 0.005;
+    const fn = FUEL[x.fuel], Fn = fn ? fn[0].toUpperCase() + fn.slice(1) : 'Brandstof';
+    $('tot').className = 'big' + (none ? ' ok' : '');
+    txt('tot', eur2.format(c.tot / 12));
+    const where = x.own ? `bij ${eur.format(x.price)} per ton CO2.`
+      : x.scen === 'markt' ? `in ${x.year}, bij de termijnprijs van ${MARKT.datum} (${eur.format(x.price)} per ton CO2).`
+      : `in ${x.year}, in het scenario ${SCN[x.scen].toLowerCase()} (${eur.format(x.price)} per ton CO2).`;
+    txt('tottekst', x.price <= 0 ? 'per maand. Vul een CO2-prijs in om de kosten te zien.' : r.off ? `per maand in ${x.year}. Je rekent met een start in ${x.start}, dus in dit jaar geldt de CO2-prijs nog niet.` : none ? 'per maand. Zonder gas en zonder benzine of diesel betaal je deze CO2-prijs niet.'
+      : `per maand extra ${where} Dat is ${eur.format(c.tot)} per jaar, ${x.vat ? 'inclusief' : 'zonder'} btw.`);
+    txt('netto', !none && x.comp > 0 ? `Na ${eur.format(x.comp)} compensatie per jaar blijft ${eur2.format(Math.max(0, c.tot - x.comp) / 12)} per maand over.` : '');
+    const ROUTE = {huur: 'Je huurt. De CO2-prijs betaal je via je eigen gasrekening. Isolatie of een warmtepomp regelt de verhuurder; je mag daar zelf om vragen.',
+      blok: 'Bij blokverwarming koopt de verhuurder of de VvE het gas in. De CO2-prijs komt dan in je servicekosten. Vul hierboven jouw deel van het gasverbruik in; dat staat op de afrekening.',
+      net: 'Je verbrandt zelf geen gas, maar het maximale warmtetarief volgt de gasprijs. Met de cijfers van TNO is dat voor een gemiddeld huishouden op een warmtenet € 111 in 2029, € 122 in 2030 en € 134 in 2031, inclusief btw. Dat bedrag zit niet in het totaal hierboven.',
+      elek: 'Je verwarmt zonder gas. Voor je woning betaal je deze CO2-prijs niet.'};
+    $('route').hidden = !ROUTE[x.sit]; txt('route', ROUTE[x.sit] || '');
+    const gg = x.gas * (GROEN[x.year] || GROEN[2031]) * (x.vat ? 1.21 : 1);
+    txt('groen', gg > 0 ? `Los van de CO2-prijs komt er een opslag voor groen gas: ongeveer ${eur.format(gg)} per jaar in ${x.year}. Die zit niet in het bedrag hierboven.` : '');
+    ['woning', 'gas'].forEach(i => { $(i).disabled = x.nogas; });
+    const mx = Math.max(c.g, c.a, 0.01);
+    txt('l-auto', Fn + ' per maand'); txt('l-pl', 'Opslag per liter ' + (fn || 'brandstof'));
+    txt('t-gas', eur2.format(c.g / 12)); txt('t-auto', eur2.format(c.a / 12));
+    $('b-gas').style.width = c.g / mx * 100 + '%'; $('b-auto').style.width = c.a / mx * 100 + '%';
+    txt('jaartot', eur.format(c.tot)); txt('pct', x.bill > 0 ? '+ ' + n1.format(c.g / x.bill * 100) + '%' : '–');
+    txt('pm3', cent(c.pm3)); txt('pl', fn ? cent(c.pl) : '–');
+    const w = $('warns'); w.textContent = '';
+    const warn = s => { const p = document.createElement('p'); p.className = 'warn'; p.textContent = s; w.append(p); };
+    if (x.price <= 0) warn('Vul een CO2-prijs in, of kies een prijspad.');
+    if (x.start > 2028) warn(`Je rekent met een start in ${x.start}. In de wet staat 1 januari 2028; uitstel is gevraagd, niet besloten.`);
+    if (fn && x.km > 0 && x.use <= 0) warn('Vul het verbruik van de auto in, in liter per 100 km.');
+    if (fn && x.use > 15) warn('Een verbruik boven 15 liter per 100 km is ongewoon. Controleer het getal.');
+    if (x.gas > 6000) warn('Een gasverbruik boven 6.000 m³ per jaar is ongewoon voor één woning. Controleer het getal.');
+    if (!x.own && x.year > 2030 && GROW[x.scen] > 0) warn('Het planbureau geeft prijzen voor 2030 en 2035. De jaren ertussen vult de hulp zelf in.');
+    if (x.scen === 'markt') warn('De termijnprijs geldt voor december 2028 en beweegt sterk: van € 67 naar € 43,50 in twee weken. De hulp houdt hem voor alle jaren gelijk.');
+
+    const did = x.besp > 0 || (x.ev && x.liters > 0);
+    txt('maat', x.price <= 0 ? 'Vul eerst een CO2-prijs in.' : r.off ? `In ${x.year} geldt de CO2-prijs nog niet bij een start in ${x.start}. Kies een later jaar.` : none ? 'Je betaalt deze CO2-prijs niet, dus er valt hier niets te besparen.'
+      : !did ? 'Vul een gasbesparing in of vink de elektrische auto aan.'
+      : `Dit scheelt ${eur.format(r.saved)} per jaar aan CO2-prijs, bovenop wat je al bespaart op gas${x.ev && x.liters > 0 ? ' en brandstof' : ''}. Er blijft ${eur2.format(r.after.tot / 12)} per maand over.`);
+    txt('tvt', r.pb === null ? 'Vul de kosten van de maatregel in om de terugverdientijd van de gasbesparing te zien.'
+      : `Terugverdientijd van de gasbesparing: ${jr(r.pb)} zonder CO2-prijs en ${jr(r.pbc)} met CO2-prijs. Dat is ${jr(r.pb - r.pbc)} korter.`);
+
+    const cols = [...KEYS, ...(x.own ? ['eigen'] : [])];
+    const mk = (tag, t, cls) => { const e = document.createElement(tag); e.textContent = t; if (cls) e.className = cls; return e; };
+    const hd = $('head'), tb = $('rows'); hd.textContent = ''; tb.textContent = ''; $('yt').className = x.own ? 'own' : '';
+    const htr = document.createElement('tr');
+    ['Jaar', 'CO2-prijs per ton', ...cols.map(k => SCN[k] || 'Eigen prijs'), 'Jouw keuze'].forEach(t => { const th = mk('th', t); th.scope = 'col'; htr.append(th); });
+    hd.append(htr);
+    const top = Math.max(...r.yrs.map(o => o[r.col]), 0.01);
+    r.yrs.forEach(o => {
+      const tr = document.createElement('tr'), here = !x.own && o.y === x.year; if (here) tr.className = 'yr';
+      const th = mk('th', String(o.y)); th.scope = 'row'; tr.append(th);
+      tr.append(mk('td', eur.format(x.own ? x.price : path(x.scen, o.y))));
+      cols.forEach(k => tr.append(mk('td', eur.format(o[k]), k === r.col && (x.own || here) ? 'sel' : '')));
+      const bc = mk('td', '', 'bc'), bar = mk('div', '', 'bar'), i = document.createElement('i'); i.style.width = o[r.col] / top * 100 + '%'; bar.append(i); bc.append(bar); tr.append(bc);
+      tb.append(tr);
+    });
+    const tr = document.createElement('tr'), th = mk('th', 'Samen'); th.scope = 'row'; tr.append(th, mk('td', ''));
+    cols.forEach(k => tr.append(mk('td', eur.format(r.sum[k]))));
+    tr.append(mk('td', '')); tb.append(tr);
+    chart(r);
+
+    const ch = $('cmphead'), cb = $('cmprows'), yr = v => v === null ? '–' : jr(v); ch.textContent = ''; cb.textContent = '';
+    const show = x.gas > 0 && x.gasprijs > 0; $('cmpwrap').hidden = !show;
+    txt('cmpnote', show ? (x.sit === 'huur' || x.sit === 'blok' ? 'Je huurt of hebt blokverwarming: over deze maatregelen beslist de verhuurder of de VvE.' : '') : x.gasprijs > 0 ? 'Zonder gasverbruik valt er met deze maatregelen niets te besparen op de CO2-prijs.' : 'Vul je gasprijs in om de maatregelen te vergelijken.');
+    if (show) {
+      const h2 = document.createElement('tr'), T = [];
+      ['Maatregel', 'Gas minder per jaar', 'Kosten na subsidie', 'Zonder CO2-prijs', ...r.P3.map(k => SCN[k])].forEach(t => { const th = mk('th', t); th.scope = 'col'; h2.append(th); T.push(t); });
+      ch.append(h2);
+      r.cmp.forEach(o => { const row = document.createElement('tr'), th = mk('th', o.k === 'eigen' ? 'Jouw maatregel' : $('vb').querySelector(`[value=${o.k}]`).textContent); th.scope = 'row';
+        row.append(th, mk('td', n0.format(o.gas) + ' m³'), mk('td', eur.format(o.kosten)), mk('td', yr(o.pb)));
+        o.p.forEach((v, i) => row.append(mk('td', yr(v), !x.own && r.P3[i] === x.scen ? 'sel' : ''))); [...row.children].forEach((c, i) => { if (i) c.dataset.l = T[i]; }); cb.append(row); });
+    }
+    txt('cmpev', x.liters > 0 && x.year >= x.start ? `Elektrisch rijden scheelt jou in ${x.year} aan CO2-prijs op brandstof: ${eur.format(r.evs[0])} in het lage pad, ${eur.format(r.evs[1])} in het middenpad en ${eur.format(r.evs[2])} in het hoge pad, per jaar. De aanschaf en de stroom zijn niet meegerekend.` : '');
+
+    const s = summary();
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(s);
+    if (!$('sum').hidden) $('sum').value = s;
+    save();
+  }
+
+  function summary() {
+    const r = last, x = r.x, c = r.now, fn = FUEL[x.fuel];
+    const d = new Date().toLocaleDateString('nl-NL', {day: 'numeric', month: 'long', year: 'numeric'});
+    const how = x.own ? `eigen prijs van ${eur.format(x.price)} per ton` : x.scen === 'markt' ? `termijnprijs van ${MARKT.datum}, ${eur.format(x.price)} per ton, gerekend voor ${x.year}`
+      : `scenario ${SCN[x.scen].toLowerCase()} in ${x.year}, ${eur.format(x.price)} per ton`;
+    const L = ['CO2-prijscheck 2028, samenvatting van ' + d, '',
+      `Situatie: ${$('sit').selectedOptions[0].textContent}`, `Gasverbruik: ${n0.format(x.gas)} m³ per jaar`,
+      fn ? `Auto: ${fn}, ${n0.format(x.km)} km per jaar, ${n2.format(x.use)} liter per 100 km (${n0.format(x.liters)} liter per jaar)${x.fossil ? ', gerekend als volledig fossiele brandstof' : ''}` : 'Auto: elektrisch of geen auto',
+      `CO2-prijs: ${how}${x.vat ? ', inclusief 21% btw' : ', zonder btw'}`, '',
+      `Extra kosten per maand: ${eur2.format(c.tot / 12)}`, `- aardgas: ${eur2.format(c.g / 12)}`, `- ${fn || 'brandstof'}: ${eur2.format(c.a / 12)}`,
+      `Extra kosten per jaar: ${eur.format(c.tot)}`];
+    if (x.bill > 0) L.push(`Het gasdeel is ${n1.format(c.g / x.bill * 100)}% bovenop een energierekening van ${eur.format(x.bill)} per jaar.`);
+    if (x.comp > 0 && c.tot > 0) L.push(`Na ${eur.format(x.comp)} compensatie per jaar: ${eur2.format(Math.max(0, c.tot - x.comp) / 12)} per maand.`);
+    if (x.start > 2028) L.push(`Aanname: de CO2-prijs start in ${x.start}, niet in 2028. Uitstel is gevraagd, niet besloten.`);
+    L.push('', `Samen over ${x.start} tot en met 2035:`);
+    KEYS.forEach(k => L.push(`- ${SCN[k].toLowerCase()}: ${eur.format(r.sum[k])}`));
+    if (x.own) L.push(`- eigen prijs: ${eur.format(r.sum.eigen)}`);
+    if (x.besp > 0 || (x.ev && x.liters > 0)) L.push('', `Maatregel: ${n0.format(x.besp)} m³ gas minder per jaar${x.ev && x.liters > 0 ? ' en een elektrische auto' : ''}. Dat scheelt ${eur.format(r.saved)} per jaar aan CO2-prijs.`);
+    if (r.pb !== null) L.push(`Terugverdientijd van de gasbesparing: ${jr(r.pb)} zonder CO2-prijs, ${jr(r.pbc)} met CO2-prijs.`);
+    const best = r.cmp.filter(o => o.p[1] !== null).sort((a, b) => a.p[1] - b.p[1])[0];
+    if (best && x.gas > 0) L.push(`Snelst terugverdiend in het middenpad: ${best.k === 'eigen' ? 'jouw maatregel' : $('vb').querySelector(`[value=${best.k}]`).textContent.toLowerCase()}, ${jr(best.p[1])}.`);
+    if (x.sit === 'net') L.push('Stadsverwarming, met de cijfers van TNO en btw: € 111 in 2029, € 122 in 2030 en € 134 in 2031. Dat zit niet in de bedragen hierboven.');
+    L.push('', 'Dit is een indicatie, geen advies. De CO2-prijs ontstaat op een Europese markt en geldt vanaf 2028. Tussen 2030 en 2035 zijn de jaren ingevuld. Bronnen: Planbureau voor de Leefomgeving (2026), CBS (2026) en de termijnmarkt van ' + MARKT.datum + '.');
+    return L.join('\n');
+  }
+
+  const has = (id, v) => [...$(id).options].some(o => o.value === v);
+  const okNum = v => typeof v === 'string' && /^[\d.,]{0,12}$/.test(v);
+  function apply(get) {
+    let any = false;
+    nums.forEach(i => { const v = get(i); if (okNum(v)) { $(i).value = v; any = true; } });
+    sels.forEach(i => { const v = get(i); if (typeof v === 'string' && has(i, v)) { $(i).value = v; any = true; } });
+    checks.forEach(i => { const v = get(i); if (v === true || v === '1') { $(i).checked = true; any = true; } else if (v === false || v === '0') { $(i).checked = false; any = true; } });
+    return any;
+  }
+  function save() { try { const o = {}; [...nums, ...sels].forEach(i => o[i] = $(i).value); checks.forEach(i => o[i] = $(i).checked); localStorage.setItem(STORE[0], JSON.stringify(o)); } catch (e) {} }
+  function load() { try { const raw = STORE.map(k => localStorage.getItem(k)).find(Boolean), o = JSON.parse(raw || 'null'); if (o && typeof o === 'object') apply(i => o[i]); } catch (e) {} }
+  function fromHash() { if (!WEB || location.hash.length < 2) return false; try { const q = new URLSearchParams(location.hash.slice(1)); return apply(i => q.get(i)); } catch (e) { return false; } }
+  function shareUrl() { const q = new URLSearchParams(); [...nums, ...sels].forEach(i => { const v = $(i).value.trim(); if (v !== defaults[i]) q.set(i, v.slice(0, 12)); }); checks.forEach(i => { if ($(i).checked !== defaults[i]) q.set(i, $(i).checked ? '1' : '0'); });
+    const s = q.toString(); return location.href.split('#')[0] + (s ? '#' + s : ''); }
+
+  const all = [...nums, ...sels, ...checks];
+  function sync(id) {
+    const h = HOMES[$('woning').value];
+    if (id === 'woning' && h) { $('gas').value = String(h.gas); $('rekening').value = String(h.bill); }
+    if (id === 'gas') { const g = val('gas'), k = Object.keys(HOMES).find(n => HOMES[n].gas === g); $('woning').value = k || 'eigen'; }
+    if ((id === 'scen' || id === 'jaar') && $('scen').value in BASE) $('prijs').value = String(path($('scen').value, +$('jaar').value));
+    if (id === 'prijs') { const p = val('prijs'), k = KEYS.find(s => path(s, +$('jaar').value) === p); $('scen').value = k || 'eigen'; }
+  }
+  async function clip(s, okMsg) {
+    const ta = $('sum'); ta.hidden = false; ta.value = s;
+    try { await navigator.clipboard.writeText(s); txt('copied', okMsg); }
+    catch (e) { ta.focus(); ta.select(); txt('copied', 'Kopiëren lukte niet vanzelf. De tekst is geselecteerd: kopieer hem met de hand.'); }
+  }
+  document.addEventListener('input', e => { if (all.includes(e.target.id)) { if (e.target.id === 'besp' || e.target.id === 'kosten') $('vb').value = ''; sync(e.target.id); render(); } });
+  document.addEventListener('change', e => { if (sels.includes(e.target.id) || checks.includes(e.target.id)) { const m = e.target.id === 'vb' && MEASURES[e.target.value]; if (m) { $('besp').value = m[0] || mgas('hybride', val('gas')); $('kosten').value = m[1]; } sync(e.target.id); render(); } });
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('reset').addEventListener('click', () => { [...nums, ...sels].forEach(i => $(i).value = defaults[i]); checks.forEach(i => $(i).checked = defaults[i]); render(); txt('copied', 'Het voorbeeld staat er weer.'); });
+  $('print').addEventListener('click', () => { document.querySelectorAll('details').forEach(d => { d.open = true; }); window.print(); });
+  $('copy').addEventListener('click', () => clip(summary(), 'Gekopieerd. De tekst staat ook hieronder.'));
+  $('link').addEventListener('click', () => clip(shareUrl(), 'Link gekopieerd. De link bevat de getallen die je hebt ingevuld.'));
+  if (WEB) { $('link').hidden = false; $('credit').hidden = false; $('lang').hidden = false; }
+  let wide = 0;
+  if ('ResizeObserver' in window) new ResizeObserver(() => { const w = Math.round($('chart').getBoundingClientRect().width); if (last && w && w !== wide) { wide = w; chart(last); } }).observe($('chart'));
+  if (!fromHash()) load();
+  render();
+}
+</script>
+</body>
+</html>

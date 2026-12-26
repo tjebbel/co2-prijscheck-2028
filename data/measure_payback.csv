@@ -1,0 +1,21 @@
+measure,measure_label,gas_saved_m3_per_year,cost_after_subsidy_eur,extra_electricity_eur_per_year,scenario,scenario_label,year,co2_price_eur_per_tonne,payback_years
+cavity_wall,Cavity wall insulation,176,400,0,none,Without carbon price,2030,0,1.7
+cavity_wall,Cavity wall insulation,176,400,0,low,Low (PBL),2030,57,1.6
+cavity_wall,Cavity wall insulation,176,400,0,middle,Middle (PBL),2030,86,1.5
+cavity_wall,Cavity wall insulation,176,400,0,high,High (PBL),2030,135,1.4
+floor,Floor insulation,85,1530,0,none,Without carbon price,2030,0,13.7
+floor,Floor insulation,85,1530,0,low,Low (PBL),2030,57,12.6
+floor,Floor insulation,85,1530,0,middle,Middle (PBL),2030,86,12.0
+floor,Floor insulation,85,1530,0,high,High (PBL),2030,135,11.2
+pitched_roof,Insulation of a pitched roof,324,3800,0,none,Without carbon price,2030,0,9.0
+pitched_roof,Insulation of a pitched roof,324,3800,0,low,Low (PBL),2030,57,8.2
+pitched_roof,Insulation of a pitched roof,324,3800,0,middle,Middle (PBL),2030,86,7.8
+pitched_roof,Insulation of a pitched roof,324,3800,0,high,High (PBL),2030,135,7.3
+hr_glass,HR++ glass in place of single glass,239,3400,0,none,Without carbon price,2030,0,10.9
+hr_glass,HR++ glass in place of single glass,239,3400,0,low,Low (PBL),2030,57,9.9
+hr_glass,HR++ glass in place of single glass,239,3400,0,middle,Middle (PBL),2030,86,9.5
+hr_glass,HR++ glass in place of single glass,239,3400,0,high,High (PBL),2030,135,8.9
+hybrid_heat_pump,Hybrid heat pump,657,4245,444,none,Without carbon price,2030,0,10.2
+hybrid_heat_pump,Hybrid heat pump,657,4245,444,low,Low (PBL),2030,57,8.5
+hybrid_heat_pump,Hybrid heat pump,657,4245,444,middle,Middle (PBL),2030,86,7.9
+hybrid_heat_pump,Hybrid heat pump,657,4245,444,high,High (PBL),2030,135,7.0

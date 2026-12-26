@@ -1,0 +1,33 @@
+scenario,scenario_label,year,co2_price_eur_per_tonne,basis
+low,Low (PBL),2028,57,"PBL 2030 value, flat"
+low,Low (PBL),2029,57,"PBL 2030 value, flat"
+low,Low (PBL),2030,57,"PBL 2030 value, flat"
+low,Low (PBL),2031,57,"PBL 2030 value, flat"
+low,Low (PBL),2032,57,"PBL 2030 value, flat"
+low,Low (PBL),2033,57,"PBL 2030 value, flat"
+low,Low (PBL),2034,57,"PBL 2030 value, flat"
+low,Low (PBL),2035,57,"PBL 2030 value, flat"
+middle,Middle (PBL),2028,71,"PBL growth rule, counted back"
+middle,Middle (PBL),2029,78,"PBL growth rule, counted back"
+middle,Middle (PBL),2030,86,PBL 2030 value
+middle,Middle (PBL),2031,95,filled in between PBL's 2030 and 2035 values
+middle,Middle (PBL),2032,104,filled in between PBL's 2030 and 2035 values
+middle,Middle (PBL),2033,114,filled in between PBL's 2030 and 2035 values
+middle,Middle (PBL),2034,126,filled in between PBL's 2030 and 2035 values
+middle,Middle (PBL),2035,139,PBL 2035 value
+high,High (PBL),2028,112,"PBL growth rule, counted back"
+high,High (PBL),2029,123,"PBL growth rule, counted back"
+high,High (PBL),2030,135,PBL 2030 value
+high,High (PBL),2031,146,filled in between PBL's 2030 and 2035 values
+high,High (PBL),2032,159,filled in between PBL's 2030 and 2035 values
+high,High (PBL),2033,172,filled in between PBL's 2030 and 2035 values
+high,High (PBL),2034,186,filled in between PBL's 2030 and 2035 values
+high,High (PBL),2035,202,PBL 2035 value
+market,"Futures market, 18 Dec 2026",2028,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2029,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2030,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2031,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2032,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2033,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2034,44,"futures price, held flat (assumption)"
+market,"Futures market, 18 Dec 2026",2035,44,"futures price, held flat (assumption)"
