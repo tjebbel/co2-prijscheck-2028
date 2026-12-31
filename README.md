@@ -1,16 +1,18 @@
 # CO2-prijscheck 2028
 
-What will the new European carbon price on natural gas, petrol and diesel cost a Dutch household?
+**What will the new European carbon price on natural gas, petrol and diesel cost a Dutch household?**
+
+**[Open the calculator in English](https://tjebbel.github.io/co2-prijscheck-2028/en/)** · [in Dutch](https://tjebbel.github.io/co2-prijscheck-2028/) · [Tableau dashboard](https://public.tableau.com/app/profile/tjebbe.lodeizen/viz/CO2-prijscheck2028/CO2-prijscheck2028)
 
 From 1 January 2028 fuel suppliers must buy emission allowances under the second EU emissions trading system (ETS2). They will pass the cost on. This project turns that into one number per household, per month, for four price paths and every year from 2028 to 2035.
 
-- **The tool:** `index.html`, a single page in Dutch. It loads nothing from other sites. Open it in a browser, or serve it with GitHub Pages.
+- **The tool:** a single page, in Dutch (`index.html`) and in English (`en/index.html`). It loads nothing from other sites.
 - **The model:** `model/co2_model.py`, the same sums in readable Python.
 - **The data:** seven CSV files in `data/`, made by the model and ready for Tableau.
 - **The notes:** method, sources, research notes, a Tableau guide and a page for Notion in `docs/`.
 - **The dashboard:** [CO2-prijscheck 2028 on Tableau Public](https://public.tableau.com/app/profile/tjebbe.lodeizen/viz/CO2-prijscheck2028/CO2-prijscheck2028). The workbook behind it is in `tableau/`.
 
-The tool exists in Dutch (`index.html`) and in English (`en/index.html`). Both pages share one set of logic and give the same numbers.
+Both pages share one set of logic and give the same numbers.
 
 ![The tool with the example household](docs/img/tool-desktop.png)
 
@@ -113,12 +115,7 @@ CHANGELOG.md                    what changed per version
 .github/workflows/tests.yml     runs the model and the tests on GitHub
 ```
 
-## Put the page online with GitHub Pages
-
-1. Push this folder to a public repository.
-2. Open **Settings**, then **Pages**.
-3. Under **Build and deployment** choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. The page appears at `https://tjebbel.github.io/co2-prijscheck-2028/` after a minute or two, and the English page at `/en/`.
+## Share a calculation
 
 The button "Kopieer link met deze invoer" on the page makes a link that reopens the page with the same numbers. The numbers travel in the part of the link after `#`.
 
