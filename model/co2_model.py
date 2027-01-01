@@ -18,13 +18,13 @@ DATA = ROOT / "data"
 # kg CO2 per unit, tank-to-wheel. Source: CO2emissiefactoren.nl (see docs/sources.md).
 EMISSION_FACTORS = {
     "gas": {"kg_co2_per_unit": 1.779, "unit": "m3", "label": "Natural gas"},
-    "petrol": {"kg_co2_per_unit": 2.176, "unit": "litre", "label": "Petrol (E10 blend)"},
-    "diesel": {"kg_co2_per_unit": 2.468, "unit": "litre", "label": "Diesel (B7 blend)"},
+    "petrol": {"kg_co2_per_unit": 2.139, "unit": "litre", "label": "Petrol (E10 blend)"},
+    "diesel": {"kg_co2_per_unit": 2.462, "unit": "litre", "label": "Diesel (B7 blend)"},
 }
 
 # Fossil-only factors from the same list. Under the ETS2 monitoring rules the bio part of a blend counts as zero
 # only when the supplier itself proves the biomass fraction and its sustainability; otherwise the fuel counts as fossil.
-FOSSIL_FACTORS = {"petrol": 2.414, "diesel": 2.652}
+FOSSIL_FACTORS = {"petrol": 2.374, "diesel": 2.646}
 
 # Dec-2028 future for ETS2 allowances, euro per tonne, weekly closes as listed by Advantag.
 # read_as: "page" = I opened the page, "search result" = seen in a search result only.

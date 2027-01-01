@@ -24,8 +24,8 @@ The model assumes suppliers pass on the full cost. PBL makes the same assumption
 | Fuel | kg CO2 per unit | Note |
 | --- | --- | --- |
 | Natural gas | 1.779 per m³ | 2026 entry in the list |
-| Petrol | 2.176 per litre | E10 blend as sold; the bio part counts as zero |
-| Diesel | 2.468 per litre | B7 blend as sold; the bio part counts as zero |
+| Petrol | 2.139 per litre | 2026 list; E10 blend as sold; the bio part counts as zero |
+| Diesel | 2.462 per litre | 2026 list; B7 blend as sold; the bio part counts as zero |
 
 PBL assumes 8 to 10% biofuel in car fuel in 2030. A higher bio share lowers the surcharge per litre a little.
 
@@ -33,7 +33,7 @@ PBL assumes 8 to 10% biofuel in car fuel in 2030. A higher bio share lowers the 
 
 The explanatory note to the Dutch regulation describes chains of three parties, in which the supplier that releases the fuel lacks the data of the blender. It cites an estimate of the emissions authority NEa: about half of deliveries to road transport and inland shipping use such a chain. The government chose no national exception.
 
-The model therefore has two bases. "blend" is the default and matches PBL's tables. "fossil" uses the fossil-only rows of the same list: 2.414 kg for petrol and 2.652 kg for diesel. That is about 11% more for petrol and 7% more for diesel. German industry figures for 2026 are counted on the fossil basis: up to 15.6 cents per litre of petrol at €65 a tonne, before VAT. This model gives 14.1 cents on the blend basis and 15.7 cents on the fossil basis. `data/fuel_basis_sensitivity.csv` holds both for 2030.
+The model therefore has two bases. "blend" is the default and matches PBL's tables. "fossil" uses the fossil-only rows of the same list: 2.374 kg for petrol and 2.646 kg for diesel. That is about 11% more for petrol and 7% more for diesel. German industry figures for 2026 are counted on the fossil basis: up to 15.6 cents per litre of petrol at €65 a tonne, before VAT. This model gives 13.9 cents on the blend basis and 15.4 cents on the fossil basis. `data/fuel_basis_sensitivity.csv` holds both for 2030.
 
 **Gas.** The official fuel list of RVO gives 31.65 MJ per m³ and 56.2 kg CO2 per GJ, which multiplies to the same 1.779 kg per m³.
 
@@ -76,7 +76,7 @@ The source gives no reason for the fall of 35% in two weeks, and I found no seco
 
 **Where the middle path comes from.** PBL built it from the futures price at the time plus 10% a year. If that rule starts from the price of 18 December 2026 as the 2028 price, it gives about €53 in 2030 (my sum: 43.50 × 1.1²), not €86. The model keeps PBL's published paths and shows the market price as a separate path.
 
-**A later start.** The tool and `total_cost()` in the model take a start year of 2028, 2029 or 2030. Years before the start cost nothing. The price per calendar year is left as it is, because no source gives a path for a delayed start. For the example household the middle path sums to €3,578 from 2028 and to €2,922 from 2030.
+**A later start.** The tool and `total_cost()` in the model take a start year of 2028, 2029 or 2030. Years before the start cost nothing. The price per calendar year is left as it is, because no source gives a path for a delayed start. For the example household the middle path sums to €3,547 from 2028 and to €2,897 from 2030.
 
 **Example measures.** The tool offers four examples for a terraced house without insulation. The source gives a saving in euros a year at a gas price of €1.42 per m³. Divided by that price: 176 m³ for cavity wall insulation, 85 m³ for floor insulation, 324 m³ for a pitched roof and 239 m³ for HR++ glass that replaces single glass. Costs are after the subsidy for two or more measures: €400, €1,530, €3,800 and €3,400. With one measure the subsidy is half.
 
@@ -148,14 +148,16 @@ The default gas price is €1.31 per m³. That is my own sum from CBS figures fo
 | Check | Result |
 | --- | --- |
 | Gas, PBL table 4.2, three homes × three prices, no VAT | within €1.50 |
-| Petrol, PBL table 4.5, three distances × two fuel uses × three prices, no VAT | within 6% |
+| Petrol, PBL table 4.5, three distances × two fuel uses × three prices, no VAT | within 6.1%; the largest difference is 6.05% (within 6% with the factors of 2023) |
 | Page against data files, example household, eight years × four paths | within €0.51 (rounding) |
-| Fuel switch in the page against the model, example household | equal: €33.29 a month |
+| Fuel switch in the page against the model, example household | equal: €32.99 a month |
 | Gas per m³ before VAT, middle path, against TNO's forecast for 2028 to 2031 | within €0.01 |
 | Gas factor against the RVO fuel list of January 2026 | equal to three decimals |
-| Petrol and diesel per litre against German figures at €65 a tonne | within 0.2 cent with the fossil factor; about 10% lower with the blend factor |
+| Petrol and diesel per litre against German figures at €65 a tonne | within 0.21 cent with the fossil factor; about 11% lower for petrol with the blend factor |
 
 PBL rounds table 4.5 to tens of euros, which explains most of the gap for petrol.
+
+The fuel factors changed in version 4.3. With the new factors the largest differences are 6.05% for PBL's petrol table and 0.201 cent for the German figures, just outside the old test limits of 6% and 0.2 cent. The limits are therefore 6.1% and 0.21 cent. The German test now expects 13.9 cents for petrol on the blend basis; it was 14.1 with the old factor.
 
 ## What the model leaves out
 

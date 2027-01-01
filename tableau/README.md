@@ -23,13 +23,13 @@ Each sheet starts with the example household: an old small terraced house, a pet
 
 | Sheet | What you should see |
 | --- | --- |
-| Cost a month | 31.54 |
-| Cost a year by price path | In 2030: 193.65 market, 250.87 low, 378.50 middle, 594.15 high |
-| Gas and fuel | In 2030: 15.60 natural gas and 15.94 car fuel |
-| Which home pays most | Middle path: 294.27 apartment, 363.13 average, 378.50 terraced, 401.45 gas boiler (TNO), 537.52 detached |
+| Cost a month | 31.27 |
+| Cost a year by price path | In 2030: 191.99 market, 248.71 low, 375.24 middle, 589.05 high |
+| Gas and fuel | In 2030: 15.60 natural gas and 15.67 car fuel |
+| Which home pays most | Middle path: 291.01 apartment, 359.87 average, 375.24 terraced, 398.19 gas boiler (TNO), 534.26 detached |
 | The CO2 price | In 2030: 44 market, 57 low, 86 middle, 135 high |
 
-Only the first value was read off the screen in Tableau. The others are computed from the CSV. A wrong number most likely means a filter did not load; each sheet lists its filters on the Filters shelf.
+These are the values of version 4.3, computed from the CSV. Until you renew the data (see below), the workbook still shows those of version 4.2, such as 31.54 for the cost a month. A wrong number most likely means a filter did not load; each sheet lists its filters on the Filters shelf.
 
 ## What is not in the workbook
 

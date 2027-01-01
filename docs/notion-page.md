@@ -1,11 +1,11 @@
 # CO2-prijscheck 2028: what the new carbon price costs a household
 
-**In one line:** from 2028 an old terraced house with a petrol car pays about €16 to €50 a month more for gas and fuel, depending on the carbon price.
+**In one line:** from 2028 an old terraced house with a petrol car pays about €16 to €49 a month more for gas and fuel, depending on the carbon price.
 
 - **Tool:** add the link to the GitHub Pages site
 - **Code and data:** add the link to the repository
 - **Dashboard:** add the link to Tableau Public
-- **Status:** version 4.2, 26 December 2026, in Dutch and English
+- **Status:** version 4.3, 1 January 2027, in Dutch and English
 
 ## Why I made this
 
@@ -29,31 +29,31 @@ Extra cost a month in 2030, with a petrol car that drives 13,000 km a year, VAT 
 
 | Home | Market | Low | Middle | High |
 | --- | --- | --- | --- | --- |
-| New small apartment (556 m³) | €12.55 | €16.25 | €24.52 | €38.49 |
-| Average home with gas (928 m³) | €15.48 | €20.06 | €30.26 | €47.50 |
-| Old small terraced house (1,011 m³) | €16.14 | €20.91 | €31.54 | €49.51 |
-| Old large detached house (1,870 m³) | €22.92 | €29.69 | €44.79 | €70.31 |
+| New small apartment (556 m³) | €12.41 | €16.07 | €24.25 | €38.07 |
+| Average home with gas (928 m³) | €15.34 | €19.88 | €29.99 | €47.08 |
+| Old small terraced house (1,011 m³) | €16.00 | €20.73 | €31.27 | €49.09 |
+| Old large detached house (1,870 m³) | €22.78 | €29.51 | €44.52 | €69.89 |
 
 - Market is the futures price of 18 December 2026: €43.50 a tonne, rounded to €44.
-- At €86 a tonne gas costs 18.5 cents more per m³ and petrol 22.6 cents more per litre.
-- Over 2028 to 2035 the terraced house pays €1,549 at the market price and €5,435 in the high path.
-- With petrol counted as fully fossil, the terraced house pays €33.29 a month in the middle path, not €31.54.
+- At €86 a tonne gas costs 18.5 cents more per m³ and petrol 22.3 cents more per litre.
+- Over 2028 to 2035 the terraced house pays €1,536 at the market price and €5,389 in the high path.
+- With petrol counted as fully fossil, the terraced house pays €32.99 a month in the middle path, not €31.27.
 - A measure of €4,000 that saves 300 m³ of gas pays back in 10.2 years without the carbon price and in 8.9 years with it, in the middle path of 2030.
 
 ## How it works
 
-Cost is use × emission factor × carbon price, plus 21% VAT. The emission factors are 1.779 kg CO2 per m³ of gas and 2.176 kg per litre of petrol.
+Cost is use × emission factor × carbon price, plus 21% VAT. The emission factors are 1.779 kg CO2 per m³ of gas and 2.139 kg per litre of petrol.
 
 The same model runs in the web page, in Dutch and in English, and in a short Python script. The script writes the data files for the dashboard, and fifteen tests compare the model with published figures.
 
 ## What I checked
 
 - Gas costs match PBL's table within €1.50.
-- Petrol costs match PBL's table within 6%; PBL rounds that table to tens of euros.
+- Petrol costs match PBL's table within 6.1%; PBL rounds that table to tens of euros.
 - The web page and the data files give the same numbers.
 - The gas factor equals the one in the official Dutch fuel list of RVO.
 - TNO's forecast of the Dutch energy bill uses 13 to 17 cents per m³ for 2028 to 2031. The middle path gives the same within one cent.
-- German fuel figures for 2026 match the model on the fossil basis. On the blend basis petrol comes out about 10% lower.
+- German fuel figures for 2026 match the model on the fossil basis. On the blend basis petrol comes out about 11% lower.
 - The bio part of fuel counts as zero only when the supplier proves it. That is why the tool has both bases.
 
 ## How it compares

@@ -50,7 +50,7 @@ Make these on the first sheet and apply them to all sheets that use this data so
 - Columns: `year`
 - Rows: `SUM(Cost a year)`
 - Colour: `scenario_label`
-- Check: the middle path shows 378.50 in 2030 for the starting filters.
+- Check: the middle path shows 375.24 in 2030 for the starting filters.
 
 **2. Gas and fuel (stacked bars)**
 
@@ -80,7 +80,7 @@ Make these on the first sheet and apply them to all sheets that use this data so
 
 - Text: `SUM(Cost a month)`
 - Filters: `year` and `scenario_label`, single value each.
-- Check: 31.54 for the starting filters, 2030, middle path.
+- Check: 31.27 for the starting filters, 2030, middle path.
 
 ## Two more calculated fields
 
@@ -96,12 +96,12 @@ Total for 2028 to 2035, for a table without `year` on it:
 { FIXED [household], [car], [scenario], [vat] : SUM([cost_cents_per_year]) } / 100
 ```
 
-Check for the starting filters: about 3,578 in the middle path.
+Check for the starting filters: about 3,547 in the middle path.
 
 ## Optional: two more sheets
 
 - **Futures price.** Connect `data/market_price_history.csv` as a second data source. Put `date` on Columns as an exact date and `eua2_dec2028_eur_per_tonne` on Rows. Check: the last point is 43.50 on 18 December 2026.
-- **Blend against fossil.** Connect `data/fuel_basis_sensitivity.csv`. Put `fuel` and `fuel_basis` on Columns and `cents_per_litre_incl_vat` on Rows, and filter `scenario` to middle. Check: petrol shows 22.6 and 25.1.
+- **Blend against fossil.** Connect `data/fuel_basis_sensitivity.csv`. Put `fuel` and `fuel_basis` on Columns and `cents_per_litre_incl_vat` on Rows, and filter `scenario` to middle. Check: petrol shows 22.3 and 24.7.
 
 ## Say what is assumed
 

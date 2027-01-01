@@ -519,6 +519,23 @@ Per m³ TNO uses €0.13, €0.14, €0.16 and €0.17 for 2028 to 2031, without
 
 **Changed.** The tool shows the surcharge on a line of its own and leaves it out of the total.
 
+## 53. Are the fuel factors still current?
+
+**Found.** No. On 1 January 2027 I opened the list of CO2emissiefactoren.nl again, with the history of each row. The factors in the tool were those of 1 January 2023. The list changed on 1 January 2025, and the lists for 2026 and 2027 hold the same values.
+
+| kg CO2 per litre, tank to wheel | List of 2023 | List of 2025, 2026 and 2027 |
+| --- | --- | --- |
+| Petrol E10 | 2.176 | 2.139 |
+| Diesel B7 | 2.468 | 2.462 |
+| Petrol, fossil | 2.414 | 2.374 |
+| Diesel, fossil | 2.652 | 2.646 |
+
+**Correction.** Questions 5 and 10 use the old values. At €65 a tonne, before VAT, the model now gives 13.9 cents per litre of petrol and 16.0 cents of diesel for the blend, and 15.4 and 17.2 cents on the fossil basis. Fully fossil still costs about 11% more for petrol and 7% more for diesel.
+
+**Why it matters.** The example household pays €31.27 a month in the middle path of 2030, not €31.54. The largest difference from PBL's petrol table goes from just within 6% to 6.05%. The German diesel figure is 0.201 cent away. Both publications came out after the list changed (22 December 2025 and 11 May 2026), so the old factors are no reason to keep the old limits. I widened them just enough: from 6% to 6.1%, and from 0.2 to 0.21 cent.
+
+**Changed.** Version 4.3 uses the four new factors.
+
 ## Still open
 
 - A second source for the futures price of 18 December 2026, and a confirmed reason for its fall (question 24).

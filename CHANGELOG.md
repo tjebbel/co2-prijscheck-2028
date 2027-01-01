@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.3, 1 January 2027
+
+Correction:
+
+- **Fuel factors.** The tool used the factors of CO2emissiefactoren.nl from 2023. It now uses the 2026 list: petrol (E10) 2.139 instead of 2.176 kg CO2 per litre, diesel (B7) 2.462 instead of 2.468. Fully fossil petrol goes from 2.414 to 2.374 and fully fossil diesel from 2.652 to 2.646. Gas stays at 1.779 kg per m³.
+- The example household pays €31.27 a month in the middle path of 2030; it was €31.54. The total for 2028 to 2035 goes from €3,578 to €3,547. Nothing changes for homes without a petrol or diesel car.
+- **Checks.** The largest difference from PBL's petrol table is now 6.05%, and the German diesel figure is 0.201 cent away. Both fell just outside the test limits, so those go from 6% to 6.1% and from 0.2 to 0.21 cent. The expected German petrol figure on the blend basis goes from 14.1 to 13.9 cents.
+- Research notes: question 53.
+- Tableau: the data file is renewed. The workbook and the published dashboard keep the old factors until the extract is refreshed.
+
 ## 4.2, 26 December 2026
 
 No change in the numbers.

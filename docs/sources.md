@@ -6,7 +6,7 @@ Read on 19 and 24 December 2026. Some pages came as stored copies made in the da
 | --- | --- | --- | --- |
 | 1 | PBL, [Het ETS2 en de gevolgen voor Nederlandse huishoudens](https://www.pbl.nl/downloads/pbl-2026-ets2-en-de-gevolgen-voor-huishoudens-5921pdf) | 11 May 2026 | Three price paths, the 10% rule, example homes and their bills, car distances, biofuel share, VAT |
 | 2 | PBL, [Kosten Europese CO2-beprijzing gaan sterk variëren tussen huishoudens](https://www.pbl.nl/actueel/nieuws/kosten-europese-co2-beprijzing-gaan-sterk-varieren-tussen-huishoudens) | 11 May 2026 | Start in 2028, monthly cost ranges for 2030 |
-| 3 | CO2emissiefactoren.nl, [Wijzigingenlijst emissiefactoren 2015–2026](https://co2emissiefactoren.nl/media/archive/Wijzigingenlijst_emissiefactoren_2015-2026.pdf) | 2026 | Emission factors for gas, petrol and diesel |
+| 3 | CO2emissiefactoren.nl, [Wijzigingenlijst emissiefactoren 2015–2026](https://co2emissiefactoren.nl/media/archive/Wijzigingenlijst_emissiefactoren_2015-2026.pdf) and [Brandstoffen voertuigen en schepen 2026](https://co2emissiefactoren.nl/factoren/2026/9/brandstoffen-voertuigen-en-schepen/) | 2026; the second page read 1 January 2027 | Emission factors for gas, petrol and diesel |
 | 4 | Advantag, [Emissions Trading / Carbon Market News, December 2026](https://advantag.de/en/2026/12) | 7, 14 and 21 December 2026 | Futures price for December 2028: €69.20 on 27 November, €67.00 on 4 December, €59.00 on 11 December and €43.50 on 18 December |
 | 5 | Minister of Climate and Green Growth, [letter to the Tweede Kamer](https://apiback.eerstekamer.nl/9370000/1/j4nvi0xeni9vr2l_j9vvksvji1pf4wd/vmuspyzdsmta/f=/vmurpylndoyc.pdf) | 2 February 2026 | Start moved to 1 January 2028; price trigger of €45 in prices of 2020, about €56 in 2026; release of 40 million allowances |
 | 6 | CBS, [De energierekening, januari 2026](https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2026/de-energierekening-januari-2026?onepage=true) | 2026 | Average gas use of 928 m³, average bill of €1,993, gas cost parts for the default gas price |
@@ -75,17 +75,16 @@ Read on 19 and 24 December 2026. Some pages came as stored copies made in the da
 
 1. **PBL report.** Prices of €57, €86 and €135 a tonne in 2030. Gas rises by €0.10, €0.15 or €0.24 per m³ before VAT. Three example homes pay €57 to €449 a year more for gas. My copy held the text and not the figures, so the price path in figure 2.5 could not be read.
 2. **PBL news item.** A small apartment with 6,000 km by petrol car pays about €10 to €20 a month in 2030. A large detached house with 20,000 km pays about €30 to €70.
-3. **Emission factors.** Gas 1.779, petrol E10 2.176, diesel B7 2.468 kg CO2 per unit, tank to wheel.
+3. **Emission factors.** Gas 1.779, petrol E10 2.139, diesel B7 2.462 kg CO2 per unit, tank to wheel. Until 2024 the list had 2.176 and 2.468.
 4. **Futures price.** The month page lists three weekly items. It gives the prices and no reason for the fall of the ETS2 future.
 5. **Letter of 2 February 2026.** It lists five proposals of the European Commission to steady the price. Source 8 confirms that the Council adopted the stronger release rule on 9 October 2026.
 6. **CBS.** Its prices include VAT and other taxes. The per-m³ price is my own sum; CBS gives yearly amounts.
 7. **Rijksoverheid.** About €329 million for energy coaches, €36 million for fix teams for small firms, €360 million for interest-free loans, and €157 million more for a subsidy on used electric cars.
-8. **Emission factors, again.** The fossil-only rows of source 3 give 2.414 kg per litre of petrol and 2.652 kg per litre of diesel, tank to wheel.
+8. **Emission factors, again.** The fossil-only rows of source 3 give 2.374 kg per litre of petrol and 2.646 kg per litre of diesel, tank to wheel. Until 2024 the list had 2.414 and 2.652.
 9. **Explanatory note (source 15).** Biofuel that cannot be shown to meet the criteria is treated as fossil. The emissions authority estimates that about half of deliveries to road transport and inland shipping use a three-party chain.
 
 ## Not found
 
 - A second source for the futures price of 18 December 2026, and a reason for its fall.
 - A price path per year after 2030 from an official source.
-- Current emission factors for petrol and diesel that differ from the 2020 blend rows.
 - Effects by income group in the part of the PBL report I could read.

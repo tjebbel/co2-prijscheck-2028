@@ -13,10 +13,10 @@ LOCK = Path(__file__).with_name('make_english.lock')
 
 BULLETS = [
     'The carbon price is officially called ETS2. Suppliers of gas and fuel buy emission allowances and pass the cost on in their price.',
-    'Cost is your use × the emissions per unit × the carbon price. The tool uses 1.779 kg of CO2 per m³ of natural gas, 2.176 kg per litre of petrol and 2.468 kg per litre of diesel. The factor for natural gas also follows from the fuel list of RVO: 31.65 MJ per m³ × 56.2 kg of CO2 per GJ.',
+    'Cost is your use × the emissions per unit × the carbon price. The tool uses 1.779 kg of CO2 per m³ of natural gas, 2.139 kg per litre of petrol and 2.462 kg per litre of diesel. The factor for natural gas also follows from the fuel list of RVO: 31.65 MJ per m³ × 56.2 kg of CO2 per GJ.',
     'For petrol and diesel that is the blend at the pump (E10 and B7), in which the bio part does not count. PBL assumes 8 to 10% biofuel for 2030, so the surcharge can turn out a little lower.',
     'Biofuel counts as zero only when the supplier itself proves the bio share and its sustainability. If it cannot, the fuel counts as fossil. According to the explanatory note to the Dutch regulation, the emissions authority estimates that about half of the deliveries to road transport and inland shipping pass through a chain in which that proof is missing.',
-    'So also try ‘Fully fossil’ under ‘Fuel counts as’. Petrol then costs about 11% more and diesel 7%: 2.414 and 2.652 kg of CO2 per litre. German figures count this way: up to 15.6 cents per litre of petrol at €65 per tonne, before VAT.',
+    'So also try ‘Fully fossil’ under ‘Fuel counts as’. Petrol then costs about 11% more and diesel 7%: 2.374 and 2.646 kg of CO2 per litre. German figures count this way: up to 15.6 cents per litre of petrol at €65 per tonne, before VAT.',
     'Three price paths come from PBL, the Dutch environmental assessment agency: €57, €86 and €135 per tonne in 2030, in euros of 2025. Low stays flat; middle and high rise by 10% a year until 2030.',
     'For 2028 and 2029 the tool counts that 10% back. For 2035 PBL gives €139 per tonne in its Climate and Energy Outlook 2026, with a range of €57 to €202. The tool fills in the years between 2030 and 2035 itself with a fixed rise a year: 10% in the middle path and 8.4% in the high path.',
     'The fourth path is the futures price for delivery in December 2028: €43.50 per tonne on 18 December 2026, rounded to €44 in the tool. On 4 December it was €67 and on 11 December €59. The source gives no reason for the fall, and little is traded in this market. The tool holds the price flat for all years, and that is an assumption too.',
@@ -31,7 +31,7 @@ BULLETS = [
     'Apart from the carbon price, gas gets dearer through the blending obligation for green gas: according to TNO 2 cents per m³ in 2027, rising to 9 cents in 2031, before VAT. The tool shows that amount separately below the result and does not count it in the total. After 2031 the tool keeps the amount of 2031.',
     'On district heating? Then you burn no gas yourself, but the maximum heat tariff follows the gas price. TNO counts on €92 in 2029, €101 in 2030 and €111 in 2031 before VAT; the tool adds 21% VAT. Choose district heating under ‘Your situation’ to see that; the amount is not part of the total.',
     'Do you have a fixed gas contract? According to the regulator ACM a supplier may not raise a fixed price during the contract because the carbon price starts. The price is then in the rate of your next contract.',
-    'Before VAT the tool gives the amounts of PBL’s report for gas, and stays within 6% for petrol. The carbon price also carries 21% VAT.',
+    'Before VAT the tool gives the amounts of PBL’s report for gas, and stays within 6.1% for petrol. The carbon price also carries 21% VAT.',
     'The average home with gas uses 928 m³ a year with an energy bill of €1,993 (CBS, January 2026). The gas price of €1.31 per m³ is supply plus energy tax from the same figures, divided by that use.',
     'Statistics Netherlands (CBS) counted an average of 790 m³ of gas per home in 2025: apartment 550, terraced 770, corner house 890, semi-detached 1,010 and detached 1,260 m³ (provisional figures). These include homes without gas, so a home with gas uses more on average. Your own yearly statement is the best number.',
     'The examples hold two averages. The “average home with gas” uses 928 m³ (CBS, January 2026). The “household with a gas boiler” uses 1,135 m³ with an energy bill of €2,390 (TNO, 2026). The groups and the way of measuring differ. Fill in your own use if you know it.',
@@ -316,8 +316,8 @@ def translate(src: str) -> str:
     assert seen == {w[0] for w in words}, {w[0] for w in words} - seen
     src = src[:a] + ul + src[b:]
     # 3. the version line, whatever the version number is
-    src, n = re.subn(r'Versie (\d+\.\d+), gelezen op 19, 24, 25 en 26 december 2026\. De verplichting voor leveranciers begint op 1 januari 2028 \(Verordening \(EU\) 2026/667\)\.',
-                     r'Version \1, read on 19, 24, 25 and 26 December 2026. The duty for suppliers starts on 1 January 2028 (Regulation (EU) 2026/667).', src)
+    src, n = re.subn(r'Versie (\d+\.\d+), gelezen op 19, 24, 25 en 26 december 2026 en 1 januari 2027\. De verplichting voor leveranciers begint op 1 januari 2028 \(Verordening \(EU\) 2026/667\)\.',
+                     r'Version \1, read on 19, 24, 25 and 26 December 2026 and 1 January 2027. The duty for suppliers starts on 1 January 2028 (Regulation (EU) 2026/667).', src)
     assert n == 1
     if 'assets/figtree.woff2' in src:
         src = web_head(src)
